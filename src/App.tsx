@@ -31,18 +31,20 @@ import {
 import { PdfCanvasViewer } from './components/PdfCanvasViewer';
 import {
   AWARDS,
-  CERTIFICATES,
   CV_PDF_URL,
+  DESIGN_WORKS,
   DRIVE_FOLDER_URL,
+  getAllPortfolioItems,
   getRoomItems,
   ORG_EXPERIENCE,
   PORTFOLIO_ACCORDIONS,
   PRESENTATION_OPTIONS,
   PROFILE,
+  ROOM_ORDER,
+  ROOMS_META,
   type RoomId,
   SOCIAL_MEDIA_CALENDARS,
   WORK_EXPERIENCE,
-  WORKS,
 } from './data/portfolio';
 
 type ViewMode = 'gallery' | 'page' | 'list';
@@ -82,17 +84,20 @@ export default function App() {
 
   const [introReady, setIntroReady] = useState(false);
   const [roomTransitioning, setRoomTransitioning] = useState(false);
-  const [activeRoom, setActiveRoom] = useState<RoomId>('portfolio');
+  const [activeRoom, setActiveRoom] = useState<RoomId>('design');
   const [viewMode, setViewMode] = useState<ViewMode>('gallery');
   const [focusedWork, setFocusedWork] = useState<number | null>(null);
   const [lastIndexByRoom, setLastIndexByRoom] = useState<
     Record<RoomId, number>
   >({
-    portfolio: 0,
+    design: 0,
+    uiux: 0,
+    social: 0,
+    video: 0,
     certificates: 0,
   });
   const [activeItem, setActiveItem] = useState<{ room: RoomId; index: number }>(
-    { room: 'portfolio', index: 0 },
+    { room: 'design', index: 0 },
   );
   const [pill, setPill] = useState<{ visible: boolean; x: number; y: number }>({
     visible: false,
@@ -102,11 +107,13 @@ export default function App() {
 
   // Case study / Certificate detail selections
   const [selectedDeliverable, setSelectedDeliverable] = useState<string>(
-    WORKS[0].deliverables[0],
+    DESIGN_WORKS[0].deliverables[0],
   );
-  const [selectedTool, setSelectedTool] = useState<string>(WORKS[0].tools[0]);
+  const [selectedTool, setSelectedTool] = useState<string>(
+    DESIGN_WORKS[0].tools[0],
+  );
   const [selectedScope, setSelectedScope] = useState<string>(
-    WORKS[0].scopes[0],
+    DESIGN_WORKS[0].scopes[0],
   );
   const [selectedFrame, setSelectedFrame] = useState<string>(
     PRESENTATION_OPTIONS[0].id,
@@ -438,7 +445,7 @@ export default function App() {
 
   const listItems = useMemo(() => getRoomItems(activeRoom), [activeRoom]);
 
-  const allCombinedItems = useMemo(() => [...WORKS, ...CERTIFICATES], []);
+  const allCombinedItems = useMemo(() => getAllPortfolioItems(), []);
 
   const filteredSearchItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -483,42 +490,30 @@ export default function App() {
           type="button"
           className="nav-logo nav-item-intro"
           style={{ '--intro-delay': '550ms' } as React.CSSProperties}
-          onClick={() => handleBackToGallery('portfolio')}
+          onClick={() => handleBackToGallery('design')}
         >
           Clarice Dorien
         </button>
 
         <nav className="nav-links" aria-label="Primary">
+          {ROOM_ORDER.map((r, idx) => (
+            <button
+              key={r}
+              type="button"
+              className="nav-link nav-item-intro"
+              style={{ '--intro-delay': `${590 + idx * 45}ms` } as React.CSSProperties}
+              aria-current={
+                viewMode === 'gallery' && activeRoom === r ? 'page' : undefined
+              }
+              onClick={() => switchRoom(r, 'gallery')}
+            >
+              {ROOMS_META[r].navLabel}
+            </button>
+          ))}
           <button
             type="button"
             className="nav-link nav-item-intro"
-            style={{ '--intro-delay': '610ms' } as React.CSSProperties}
-            aria-current={
-              viewMode === 'gallery' && activeRoom === 'portfolio'
-                ? 'page'
-                : undefined
-            }
-            onClick={() => switchRoom('portfolio', 'gallery')}
-          >
-            Portfolio
-          </button>
-          <button
-            type="button"
-            className="nav-link nav-item-intro"
-            style={{ '--intro-delay': '670ms' } as React.CSSProperties}
-            aria-current={
-              viewMode === 'gallery' && activeRoom === 'certificates'
-                ? 'page'
-                : undefined
-            }
-            onClick={() => switchRoom('certificates', 'gallery')}
-          >
-            Certificates
-          </button>
-          <button
-            type="button"
-            className="nav-link nav-item-intro"
-            style={{ '--intro-delay': '730ms' } as React.CSSProperties}
+            style={{ '--intro-delay': '815ms' } as React.CSSProperties}
             aria-current={viewMode === 'list' ? 'page' : undefined}
             onClick={() => handleOpenList()}
           >
@@ -527,7 +522,7 @@ export default function App() {
           <button
             type="button"
             className="nav-link nav-item-intro"
-            style={{ '--intro-delay': '790ms' } as React.CSSProperties}
+            style={{ '--intro-delay': '855ms' } as React.CSSProperties}
             onClick={() => setActiveModal('about')}
           >
             About
@@ -535,7 +530,7 @@ export default function App() {
           <button
             type="button"
             className="nav-link nav-item-intro"
-            style={{ '--intro-delay': '850ms' } as React.CSSProperties}
+            style={{ '--intro-delay': '895ms' } as React.CSSProperties}
             onClick={() => setActiveModal('experience')}
           >
             Experience
@@ -543,7 +538,7 @@ export default function App() {
           <button
             type="button"
             className="nav-link nav-item-intro"
-            style={{ '--intro-delay': '890ms' } as React.CSSProperties}
+            style={{ '--intro-delay': '935ms' } as React.CSSProperties}
             onClick={() => setActiveModal('contact')}
           >
             Contact
@@ -635,37 +630,31 @@ export default function App() {
         id="veil"
         className={veilHidden ? 'is-hidden' : ''}
         style={{
-          background: activeRoom === 'certificates' ? '#FDF5F3' : 'var(--wall)',
+          background: ROOMS_META[activeRoom].veilBg,
         }}
         aria-hidden="true"
       />
 
       {/* 3. Gallery UI */}
       <div className={`gui ${viewMode !== 'gallery' ? 'is-hidden' : ''}`}>
-        {/* Room Switcher (Portfolio Room vs Certificates Room) */}
+        {/* 5-Room Switcher */}
         <div
           className="gui-rooms"
           role="tablist"
           aria-label="Select gallery room"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeRoom === 'portfolio'}
-            className={`gui-room-btn ${activeRoom === 'portfolio' ? 'is-active' : ''}`}
-            onClick={() => switchRoom('portfolio', 'gallery')}
-          >
-            01 · PORTFOLIO ROOM
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeRoom === 'certificates'}
-            className={`gui-room-btn ${activeRoom === 'certificates' ? 'is-active' : ''}`}
-            onClick={() => switchRoom('certificates', 'gallery')}
-          >
-            02 · CERTIFICATES ROOM
-          </button>
+          {ROOM_ORDER.map((r) => (
+            <button
+              key={r}
+              type="button"
+              role="tab"
+              aria-selected={activeRoom === r}
+              className={`gui-room-btn ${activeRoom === r ? 'is-active' : ''}`}
+              onClick={() => switchRoom(r, 'gallery')}
+            >
+              {ROOMS_META[r].pillLabel}
+            </button>
+          ))}
         </div>
 
         <div className="gui-arrows">
@@ -694,9 +683,7 @@ export default function App() {
               style={{ '--intro-delay': '250ms' } as React.CSSProperties}
             >
               {focusedWork !== null
-                ? activeRoom === 'certificates'
-                  ? 'Click the frame to open certificate'
-                  : 'Click the artwork to open case study'
+                ? ROOMS_META[activeRoom].hintFocus
                 : 'Scroll or drag to walk round'}
             </span>
           </span>
@@ -707,9 +694,7 @@ export default function App() {
             >
               {focusedWork !== null
                 ? 'Esc or click away to step back'
-                : activeRoom === 'certificates'
-                  ? 'Click any certificate to look closer'
-                  : 'Click any work to look closer'}
+                : ROOMS_META[activeRoom].hintWalk}
             </span>
           </span>
         </div>
@@ -742,9 +727,7 @@ export default function App() {
                 className="mask-line"
                 style={{ '--intro-delay': '370ms' } as React.CSSProperties}
               >
-                {activeRoom === 'certificates'
-                  ? 'ROOM 02 · AWARDS, HONORS & CREDENTIALS'
-                  : 'ROOM 01 · CONTENT CREATOR & VISUAL / UI-UX'}
+                {ROOMS_META[activeRoom].kicker}
               </span>
             </span>
           </p>
@@ -756,9 +739,7 @@ export default function App() {
                   className="mask-line"
                   style={{ '--intro-delay': '430ms' } as React.CSSProperties}
                 >
-                  {activeRoom === 'certificates'
-                    ? 'CERTIFICATES'
-                    : PROFILE.headline}
+                  {ROOMS_META[activeRoom].headline}
                 </span>
               </span>
             </h1>
@@ -773,9 +754,7 @@ export default function App() {
                   className="mask-line"
                   style={{ '--intro-delay': '490ms' } as React.CSSProperties}
                 >
-                  {activeRoom === 'certificates'
-                    ? 'VIEW ALL CERTIFICATES →'
-                    : 'VIEW ALL WORKS →'}
+                  {ROOMS_META[activeRoom].enterLink}
                 </span>
               </span>
             </button>
@@ -789,7 +768,7 @@ export default function App() {
         style={{ left: `${pill.x}px`, top: `${pill.y}px` }}
         aria-hidden="true"
       >
-        {activeRoom === 'certificates' ? 'OPEN CERTIFICATE' : 'OPEN CASE STUDY'}
+        {ROOMS_META[activeRoom].pillCta}
       </div>
 
       {/* 5. Case Study / Certificate Detail Page (#page) */}
@@ -829,12 +808,7 @@ export default function App() {
                 }
               >
                 <Box className="page-meta-icon" aria-hidden="true" />
-                <span>
-                  View in{' '}
-                  {activeItem.room === 'certificates'
-                    ? 'certificates room'
-                    : 'portfolio room'}
-                </span>
+                <span>View in {ROOMS_META[activeItem.room].roomPhrase}</span>
               </button>
               <button
                 type="button"
@@ -968,7 +942,13 @@ export default function App() {
                     <span>
                       {activeItem.room === 'certificates'
                         ? 'Verification & Links'
-                        : 'Content Calendars & Files'}
+                        : activeItem.room === 'social'
+                          ? 'Content Calendars & Planners'
+                          : activeItem.room === 'video'
+                            ? 'Video Folders & Project Files'
+                            : activeItem.room === 'uiux'
+                              ? 'Prototypes & Digital Files'
+                              : 'Related Assets & Files'}
                     </span>
                     <span className="opt-val">
                       {currentWork.relatedLinks.length} links
@@ -1006,7 +986,7 @@ export default function App() {
                 style={{ width: 'auto', padding: '0 14px', gap: '7px' }}
               >
                 <ExternalLink size={14} strokeWidth={1.6} aria-hidden="true" />
-                <span>DRIVE FILE</span>
+                <span>{currentWork.actionLabel ?? 'DRIVE FILE'}</span>
               </a>
 
               <button
@@ -1067,9 +1047,7 @@ export default function App() {
           className={`collection-band ${detailsVisible ? 'page-details-visible' : 'page-details-hidden'}`}
         >
           <h3 className="collection-heading">
-            {activeItem.room === 'certificates'
-              ? 'MORE CERTIFICATES & AWARDS'
-              : 'EXPLORE MORE WORKS'}
+            {ROOMS_META[activeItem.room].exploreHeading}
           </h3>
           <div className="collection-row">
             {relatedItems.map((item) => (
@@ -1104,33 +1082,25 @@ export default function App() {
       >
         <div className="list-header-row">
           <h2 className="list-heading">
-            {activeRoom === 'certificates'
-              ? 'CLARICE DORIEN — CERTIFICATES & AWARDS'
-              : 'CLARICE DORIEN — PORTFOLIO WORKS'}
+            {ROOMS_META[activeRoom].listHeading}
           </h2>
           <div
             className="list-tabs"
             role="tablist"
             aria-label="Filter list by room"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeRoom === 'portfolio'}
-              className={`gui-room-btn ${activeRoom === 'portfolio' ? 'is-active' : ''}`}
-              onClick={() => setActiveRoom('portfolio')}
-            >
-              PORTFOLIO ({WORKS.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeRoom === 'certificates'}
-              className={`gui-room-btn ${activeRoom === 'certificates' ? 'is-active' : ''}`}
-              onClick={() => setActiveRoom('certificates')}
-            >
-              CERTIFICATES ({CERTIFICATES.length})
-            </button>
+            {ROOM_ORDER.map((r) => (
+              <button
+                key={r}
+                type="button"
+                role="tab"
+                aria-selected={activeRoom === r}
+                className={`gui-room-btn ${activeRoom === r ? 'is-active' : ''}`}
+                onClick={() => setActiveRoom(r)}
+              >
+                {ROOMS_META[r].tabLabel} ({getRoomItems(r).length})
+              </button>
+            ))}
           </div>
         </div>
 
@@ -1223,8 +1193,7 @@ export default function App() {
                   <div className="drawer-item-info">
                     <p className="drawer-item-title">{w.title}</p>
                     <p className="drawer-item-artist">
-                      {w.client} ·{' '}
-                      {item.room === 'certificates' ? 'Certificate' : 'Portfolio'}
+                      {w.client} · {ROOMS_META[item.room].navLabel}
                     </p>
                     <p className="drawer-item-size">{item.scope}</p>
                     <div className="drawer-item-actions">
@@ -1373,10 +1342,7 @@ export default function App() {
                             fontSize: '14px',
                           }}
                         >
-                          {w.client} · {w.year} ·{' '}
-                          {w.room === 'certificates'
-                            ? 'Certificates Room'
-                            : 'Portfolio Room'}
+                          {w.client} · {w.year} · {ROOMS_META[w.room].navLabel} Room
                         </div>
                       </div>
                     </button>
@@ -1868,10 +1834,7 @@ export default function App() {
                               fontSize: '14px',
                             }}
                           >
-                            {w.client} ·{' '}
-                            {room === 'certificates'
-                              ? 'Certificates Room'
-                              : 'Portfolio Room'}
+                            {w.client} · {ROOMS_META[room].navLabel} Room
                           </div>
                         </div>
                       </button>

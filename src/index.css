@@ -124,7 +124,7 @@ a {
   font-weight: 500;
   font-size: calc(21 * var(--u));
   letter-spacing: -0.01em;
-  margin-right: calc(36 * var(--u));
+  margin-right: calc(24 * var(--u));
   white-space: nowrap;
   flex-shrink: 0;
   min-height: 24px;
@@ -135,7 +135,7 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: calc(22 * var(--u));
+  gap: calc(15 * var(--u));
 }
 
 .nav-link {
@@ -466,23 +466,25 @@ a {
 .gui-rooms {
   position: absolute;
   left: calc(27 * var(--u));
-  top: calc(76 * var(--u));
+  top: calc(74 * var(--u));
+  max-width: calc(100vw - 54 * var(--u));
   border: 1px solid var(--ink-35);
   border-radius: 99px;
-  padding: calc(2 * var(--u));
+  padding: calc(2.5 * var(--u));
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: calc(2 * var(--u));
-  background: rgba(255, 249, 236, 0.88);
+  gap: calc(3 * var(--u));
+  background: rgba(255, 249, 236, 0.9);
   pointer-events: auto;
 }
 
 .gui-room-btn {
   font-family: var(--mono);
   font-size: max(11px, calc(9.5 * var(--u)));
-  letter-spacing: 0.11em;
+  letter-spacing: 0.09em;
   height: max(24px, calc(24 * var(--u)));
-  padding: 0 calc(13 * var(--u));
+  padding: 0 calc(11 * var(--u));
   border-radius: 99px;
   display: inline-flex;
   align-items: center;
@@ -520,7 +522,7 @@ a {
   margin: 0;
   font-family: var(--cond);
   font-weight: 600;
-  font-size: calc(170 * var(--u));
+  font-size: calc(158 * var(--u));
   line-height: 0.94;
   letter-spacing: 0.005em;
   white-space: nowrap;
@@ -1047,9 +1049,10 @@ a {
 
 .list-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   border: 1px solid var(--ink-35);
-  border-radius: 99px;
+  border-radius: 18px;
   padding: 3px;
   gap: 3px;
   background: rgba(255, 249, 236, 0.85);
@@ -1391,12 +1394,22 @@ a {
 
   .gui-rooms {
     left: 16px;
+    right: 16px;
     top: 106px;
+    max-width: calc(100vw - 32px);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    border-radius: 99px;
+    scrollbar-width: none;
+  }
+  .gui-rooms::-webkit-scrollbar {
+    display: none;
   }
   .gui-room-btn {
     height: 26px;
     padding: 0 11px;
     font-size: 11px;
+    flex-shrink: 0;
   }
 
   .gui-caption {

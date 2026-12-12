@@ -17,7 +17,7 @@ interface CropImageProps {
 
 export const CropImage: React.FC<CropImageProps> = ({
   printIndex,
-  room = 'portfolio',
+  room = 'design',
   className = '',
   style,
   ariaLabel,

@@ -7,10 +7,9 @@ import React, {
 } from 'react';
 import * as THREE from 'three';
 import {
-  CERTIFICATES,
   getRoomItems,
+  ROOM_ORDER,
   type RoomId,
-  WORKS,
 } from '../data/portfolio';
 import {
   clearArtworkCache,
@@ -284,9 +283,19 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(
       scene.add(new THREE.HemisphereLight(0xfffdf6, 0xe9cfa6, 1.55));
       scene.add(new THREE.AmbientLight(0xfff6e6, 0.55));
 
-      // Room palettes (Room 1: Portfolio cream/butter, Room 2: Certificates blush/champagne)
-      const roomThemes = {
-        portfolio: {
+      // Room palettes for all 5 gallery wings
+      const roomThemes: Record<
+        RoomId,
+        {
+          bg: number;
+          ceiling: number;
+          frame: number;
+          outerWallTex: THREE.CanvasTexture;
+          innerWallTex: THREE.CanvasTexture;
+          floorTex: THREE.CanvasTexture;
+        }
+      > = {
+        design: {
           bg: 0xfff9ec,
           ceiling: 0xfaf1e0,
           frame: 0xd3aa72,
@@ -304,6 +313,63 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(
             [1, '#F1E1C6'],
           ]),
           floorTex: makeFloorTexture('#EDD6B0', '#F3E1C3', '#EFDAB8'),
+        },
+        uiux: {
+          bg: 0xf4f2fa,
+          ceiling: 0xebe8f5,
+          frame: 0x7d769b,
+          outerWallTex: makeWallTexture([
+            [0, '#E7E3F3'],
+            [0.2, '#F4F2FA'],
+            [0.6, '#F7F5FC'],
+            [0.86, '#ECE8F7'],
+            [1, '#DFDAF0'],
+          ]),
+          innerWallTex: makeWallTexture([
+            [0, '#EAE7F5'],
+            [0.3, '#FAF9FE'],
+            [0.8, '#F2EFFB'],
+            [1, '#E2DDF0'],
+          ]),
+          floorTex: makeFloorTexture('#D7D2E6', '#E5E1F2', '#DDD8EC'),
+        },
+        social: {
+          bg: 0xfff4ea,
+          ceiling: 0xf9e9dc,
+          frame: 0xc9966b,
+          outerWallTex: makeWallTexture([
+            [0, '#F4E1D2'],
+            [0.2, '#FDF3EA'],
+            [0.6, '#FEF6EE'],
+            [0.86, '#F6E5D7'],
+            [1, '#ECD4C2'],
+          ]),
+          innerWallTex: makeWallTexture([
+            [0, '#F6E6D9'],
+            [0.3, '#FFF8F2'],
+            [0.8, '#FBF0E6'],
+            [1, '#EED9C8'],
+          ]),
+          floorTex: makeFloorTexture('#E8CEB9', '#F2DEC9', '#EAD1BC'),
+        },
+        video: {
+          bg: 0xf6efe8,
+          ceiling: 0xede3da,
+          frame: 0x6f5e53,
+          outerWallTex: makeWallTexture([
+            [0, '#E9DDD2'],
+            [0.2, '#F5EFE9'],
+            [0.6, '#F7F1EB'],
+            [0.86, '#ECE1D7'],
+            [1, '#DFD0C3'],
+          ]),
+          innerWallTex: makeWallTexture([
+            [0, '#ECE1D7'],
+            [0.3, '#FAF6F2'],
+            [0.8, '#F3EAE2'],
+            [1, '#E2D5C9'],
+          ]),
+          floorTex: makeFloorTexture('#D9C8B9', '#E7D8CA', '#DFCEBF'),
         },
         certificates: {
           bg: 0xfdf5f3,
@@ -326,6 +392,10 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(
         },
       };
 
+      const initTheme = roomThemes[roomRef.current];
+      scene.background = new THREE.Color(initTheme.bg);
+      scene.fog = new THREE.Fog(initTheme.bg, 10, 46);
+
       const haloTex = makeRadialTexture(
         'rgba(255, 255, 255, 0.95)',
         0.35,
@@ -339,7 +409,7 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(
 
       const outerGeo = new THREE.CylinderGeometry(R, R, H, 160, 1, true);
       const outerMat = new THREE.MeshBasicMaterial({
-        map: roomThemes.portfolio.outerWallTex,
+        map: initTheme.outerWallTex,
         side: THREE.BackSide,
       });
       const outerWall = new THREE.Mesh(outerGeo, outerMat);
@@ -348,7 +418,7 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(
 
       const innerGeo = new THREE.CylinderGeometry(RIN, RIN, H, 120, 1, true);
       const innerMat = new THREE.MeshBasicMaterial({
-        map: roomThemes.portfolio.innerWallTex,
+        map: initTheme.innerWallTex,
         side: THREE.FrontSide,
       });
       const innerPillar = new THREE.Mesh(innerGeo, innerMat);
@@ -357,7 +427,7 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(
 
       const floorGeo = new THREE.CircleGeometry(R, 160);
       const floorMat = new THREE.MeshBasicMaterial({
-        map: roomThemes.portfolio.floorTex,
+        map: initTheme.floorTex,
       });
       const floor = new THREE.Mesh(floorGeo, floorMat);
       floor.rotation.x = -Math.PI / 2;
@@ -365,7 +435,7 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(
 
       const ceilGeo = new THREE.CircleGeometry(R, 160);
       const ceilMat = new THREE.MeshBasicMaterial({
-        color: roomThemes.portfolio.ceiling,
+        color: initTheme.ceiling,
         side: THREE.BackSide,
       });
       const ceiling = new THREE.Mesh(ceilGeo, ceilMat);
@@ -390,13 +460,15 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(
 
       const frameGeo = new THREE.BoxGeometry(PW + 0.07, PH + 0.07, 0.06);
       const frameMat = new THREE.MeshBasicMaterial({
-        color: roomThemes.portfolio.frame,
+        color: initTheme.frame,
       });
 
       const printGeo = new THREE.PlaneGeometry(PW, PH);
       const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
-      const maxItemCount = Math.max(WORKS.length, CERTIFICATES.length);
+      const maxItemCount = Math.max(
+        ...ROOM_ORDER.map((r) => getRoomItems(r).length),
+      );
       const artworkTextures: THREE.CanvasTexture[] = [];
       const printMats: THREE.MeshBasicMaterial[] = [];
 
@@ -830,9 +902,9 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(
           renderScene();
         }).then(() => {
           if (disposed) return;
-          const otherRoom: RoomId =
-            activeRoom === 'portfolio' ? 'certificates' : 'portfolio';
-          preloadRoomArtwork(otherRoom);
+          const nextRoom =
+            ROOM_ORDER[(ROOM_ORDER.indexOf(activeRoom) + 1) % ROOM_ORDER.length];
+          preloadRoomArtwork(nextRoom);
         });
       };
 

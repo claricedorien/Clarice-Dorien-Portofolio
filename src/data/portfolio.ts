@@ -2,7 +2,127 @@ export const CV_PDF_URL = '/assets/aistudio/CV-Clarice-Dorien_f0162f37.pdf';
 export const DRIVE_FOLDER_URL =
   'https://drive.google.com/drive/folders/1-FMMCveu0E_kRpzt2zqcsyFWXGtVikQQ';
 
-export type RoomId = 'portfolio' | 'certificates';
+export type RoomId = 'design' | 'uiux' | 'social' | 'video' | 'certificates';
+
+export const ROOM_ORDER: RoomId[] = [
+  'design',
+  'uiux',
+  'social',
+  'video',
+  'certificates',
+];
+
+export interface RoomMeta {
+  id: RoomId;
+  num: string;
+  navLabel: string;
+  pillLabel: string;
+  tabLabel: string;
+  kicker: string;
+  headline: string;
+  enterLink: string;
+  hintFocus: string;
+  hintWalk: string;
+  pillCta: string;
+  roomPhrase: string;
+  listHeading: string;
+  exploreHeading: string;
+  veilBg: string;
+  badgePrefix: string;
+}
+
+export const ROOMS_META: Record<RoomId, RoomMeta> = {
+  design: {
+    id: 'design',
+    num: '01',
+    navLabel: 'Design',
+    pillLabel: '01 · DESIGN',
+    tabLabel: 'DESIGN',
+    kicker: 'ROOM 01 · GRAPHIC DESIGN, MASCOT & ILLUSTRATION',
+    headline: 'DESIGN WORKS',
+    enterLink: 'VIEW ALL DESIGN →',
+    hintFocus: 'Click the artwork to open case study',
+    hintWalk: 'Click any design work to look closer',
+    pillCta: 'OPEN CASE STUDY',
+    roomPhrase: 'design room',
+    listHeading: 'CLARICE DORIEN — DESIGN PORTFOLIO',
+    exploreHeading: 'EXPLORE MORE DESIGN WORKS',
+    veilBg: '#FFF9EC',
+    badgePrefix: 'DESIGN',
+  },
+  uiux: {
+    id: 'uiux',
+    num: '02',
+    navLabel: 'Web & UI/UX',
+    pillLabel: '02 · WEB & UI/UX',
+    tabLabel: 'WEB & UI/UX',
+    kicker: 'ROOM 02 · WEBSITE BUILDING & FIGMA PROTOTYPING',
+    headline: 'WEB & UI / UX',
+    enterLink: 'VIEW ALL UI/UX →',
+    hintFocus: 'Click the frame to open UI/UX prototype brief',
+    hintWalk: 'Click any Figma or web frame to look closer',
+    pillCta: 'OPEN PROTOTYPE',
+    roomPhrase: 'web & UI/UX room',
+    listHeading: 'CLARICE DORIEN — WEB & UI/UX FIGMA',
+    exploreHeading: 'EXPLORE MORE WEB & UI/UX',
+    veilBg: '#F4F2FA',
+    badgePrefix: 'UI/UX',
+  },
+  social: {
+    id: 'social',
+    num: '03',
+    navLabel: 'Social Media',
+    pillLabel: '03 · SOCIAL MEDIA',
+    tabLabel: 'SOCIAL',
+    kicker: 'ROOM 03 · LILIT ARTWEAR · @KARIRDOSENCOM · @MORRISDOGFOOD',
+    headline: 'SOCIAL MEDIA',
+    enterLink: 'VIEW ALL CAMPAIGNS →',
+    hintFocus: 'Click to open content calendar & strategy',
+    hintWalk: 'Click any brand feed or planner to look closer',
+    pillCta: 'OPEN CAMPAIGN',
+    roomPhrase: 'social media room',
+    listHeading: 'CLARICE DORIEN — SOCIAL MEDIA & CALENDARS',
+    exploreHeading: 'EXPLORE MORE SOCIAL CAMPAIGNS',
+    veilBg: '#FFF4EA',
+    badgePrefix: 'SOCIAL',
+  },
+  video: {
+    id: 'video',
+    num: '04',
+    navLabel: 'Video',
+    pillLabel: '04 · VIDEO',
+    tabLabel: 'VIDEO',
+    kicker: 'ROOM 04 · AI FILMS, COMMERCIALS & MOTION GRAPHICS',
+    headline: 'VIDEO & MOTION',
+    enterLink: 'VIEW ALL VIDEOS →',
+    hintFocus: 'Click to open film breakdown & Drive video',
+    hintWalk: 'Click any film frame or motion reel to look closer',
+    pillCta: 'OPEN VIDEO BRIEF',
+    roomPhrase: 'video room',
+    listHeading: 'CLARICE DORIEN — VIDEO & AI MOTION',
+    exploreHeading: 'EXPLORE MORE VIDEOS & REELS',
+    veilBg: '#F6EFE8',
+    badgePrefix: 'VIDEO',
+  },
+  certificates: {
+    id: 'certificates',
+    num: '05',
+    navLabel: 'Certificates',
+    pillLabel: '05 · CERTIFICATES',
+    tabLabel: 'CERTIFICATES',
+    kicker: 'ROOM 05 · AWARDS, HONORS & CREDENTIALS',
+    headline: 'CERTIFICATES',
+    enterLink: 'VIEW ALL CERTIFICATES →',
+    hintFocus: 'Click the frame to open certificate',
+    hintWalk: 'Click any certificate to look closer',
+    pillCta: 'OPEN CERTIFICATE',
+    roomPhrase: 'certificates room',
+    listHeading: 'CLARICE DORIEN — CERTIFICATES & AWARDS',
+    exploreHeading: 'MORE CERTIFICATES & AWARDS',
+    veilBg: '#FDF5F3',
+    badgePrefix: 'CERT',
+  },
+};
 
 export const PROFILE = {
   name: 'Clarice Dorien',
@@ -180,6 +300,15 @@ export const SOCIAL_MEDIA_CALENDARS: RelatedLink[] = [
   },
 ];
 
+export interface BoardSpec {
+  variant: 'figma-web' | 'figma-mobile' | 'sheet-calendar';
+  accent: string;
+  bgTint: string;
+  frameTag: string;
+  metrics: string[];
+  columns: string[];
+}
+
 export interface PortfolioWork {
   index: number;
   room: RoomId;
@@ -191,6 +320,8 @@ export interface PortfolioWork {
   discipline: string;
   imageUrl: string;
   driveUrl: string;
+  actionLabel?: string;
+  boardSpec?: BoardSpec;
   relatedLinks?: RelatedLink[];
   description: string;
   context: string;
@@ -199,10 +330,11 @@ export interface PortfolioWork {
   scopes: string[];
 }
 
-export const WORKS: readonly PortfolioWork[] = [
+/* ---------------- ROOM 01: PORTFOLIO DESIGN ---------------- */
+export const DESIGN_WORKS: readonly PortfolioWork[] = [
   {
     index: 0,
-    room: 'portfolio',
+    room: 'design',
     title: 'Sinergi Negeri Poster',
     shortLabel: '2ND PLACE · VOCREATION 2026',
     role: '2nd Place, Best Visual Design',
@@ -222,7 +354,7 @@ export const WORKS: readonly PortfolioWork[] = [
   },
   {
     index: 1,
-    room: 'portfolio',
+    room: 'design',
     title: 'Bizception 2026 Invite',
     shortLabel: 'EVENT IDENTITY · PIB COLLEGE',
     role: 'Media Creative Coordinator & PIC',
@@ -239,19 +371,9 @@ export const WORKS: readonly PortfolioWork[] = [
         kind: 'Drive Folder',
       },
       {
-        label: 'Official Guidebook PDF',
-        url: 'https://drive.google.com/file/d/1Sk1q_H0Vl5wNiEqdmTG--2mw4SCZBKHk/view',
-        kind: 'PDF',
-      },
-      {
         label: 'Photobooth & Live Borders',
         url: 'https://drive.google.com/drive/folders/1hObwmDLYKZ6Zk7LkzKCuehEm9tHvddnk',
         kind: 'Drive Folder',
-      },
-      {
-        label: 'Video Reels & Motion Portfolio',
-        url: 'https://drive.google.com/drive/folders/18WS4XcD-5gCq2N5y0UmEeU-e0qfVUrCT',
-        kind: 'Videos',
       },
     ],
     description:
@@ -259,12 +381,12 @@ export const WORKS: readonly PortfolioWork[] = [
     context:
       'Produced as part of a full visual identity package covering backdrops, 600×70cm banners, photobooth editorial frames, live stream borders, MC cue cards, and social media feeds.',
     deliverables: ['Invitation Visual', 'Event Banner', 'Photobooth Frame'],
-    tools: ['Adobe Creative Suite', 'Canva', 'CapCut'],
+    tools: ['Adobe Creative Suite', 'Canva', 'CorelDRAW'],
     scopes: ['Creative Direction', 'Publication Design', 'Team Leadership'],
   },
   {
     index: 2,
-    room: 'portfolio',
+    room: 'design',
     title: 'Bizi Robot Mascot',
     shortLabel: 'CHARACTER TURNAROUND SHEET',
     role: 'Mascot & Character Designer',
@@ -296,7 +418,7 @@ export const WORKS: readonly PortfolioWork[] = [
   },
   {
     index: 3,
-    room: 'portfolio',
+    room: 'design',
     title: 'Lunière Serum Campaign',
     shortLabel: 'LUXURY SKINCARE AD VISUAL',
     role: 'Visual & Commercial Designer',
@@ -316,7 +438,7 @@ export const WORKS: readonly PortfolioWork[] = [
   },
   {
     index: 4,
-    room: 'portfolio',
+    room: 'design',
     title: 'Glad2Glow Micellar Ad',
     shortLabel: 'PRODUCT MANIPULATION POSTER',
     role: 'Beauty Graphic Designer',
@@ -336,7 +458,7 @@ export const WORKS: readonly PortfolioWork[] = [
   },
   {
     index: 5,
-    room: 'portfolio',
+    room: 'design',
     title: 'Kitchen to Entrepreneur',
     shortLabel: 'HIGAST × HI-BIZ COMPETITION',
     role: 'Event Publication Designer',
@@ -368,66 +490,14 @@ export const WORKS: readonly PortfolioWork[] = [
   },
   {
     index: 6,
-    room: 'portfolio',
-    title: 'Social & Content Plans',
-    shortLabel: 'SISI BALI · @MORRISDOGFOOD · @KARIRDOSENCOM',
-    role: 'Social Media Specialist & Content Planner',
-    client: 'Lilit Artwear · @morrisdogfood · @karirdosencom',
-    year: '2026',
-    discipline: 'Social Media & Calendar',
-    imageUrl: '/assets/drive/works/07_lilit_artwear.jpg',
-    driveUrl:
-      'https://drive.google.com/drive/folders/1xN01z43VgUfEcQUapTGcOXRCkgcHLquy',
-    relatedLinks: [
-      {
-        label: 'Content Calendar & Planner (@Clarice)',
-        url: 'https://docs.google.com/spreadsheets/d/1EkXw5S0b-cAqKe-8bo9tIA1YTL3noimFxi3ujs2m6tA/edit?usp=sharing',
-        kind: 'Sheet',
-      },
-      {
-        label: 'CP 2026 — @KARIRDOSENCOM',
-        url: 'https://docs.google.com/spreadsheets/d/1k4y5NhHbrJLXmuGWmuk5H2uWgRJdnqgrEQUIcqoYuB4/edit?usp=sharing',
-        kind: 'Sheet',
-      },
-      {
-        label: 'CP 2026 — @MORRISDOGFOOD',
-        url: 'https://docs.google.com/spreadsheets/d/1SMAdI6oH1F9bFtv0zjnubfeBJ3LdSZiXI8RdTAuh4gc/edit?usp=sharing',
-        kind: 'Sheet',
-      },
-      {
-        label: 'Draf Content Plan XYZ Team',
-        url: 'https://docs.google.com/spreadsheets/d/1Plh3eakm_2N_KkPe9tXFNTuZLG1dXpk7Zau9RwuYsfA/edit?usp=sharing',
-        kind: 'Sheet',
-      },
-      {
-        label: 'Lilit Artwear Account Document',
-        url: 'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
-        kind: 'Drive File',
-      },
-      {
-        label: 'Video Reels & Motion Portfolio',
-        url: 'https://drive.google.com/drive/folders/18WS4XcD-5gCq2N5y0UmEeU-e0qfVUrCT',
-        kind: 'Videos',
-      },
-    ],
-    description:
-      'End-to-end social media management, editorial content calendars, and growth tracking across Lilit Artwear (SISI Bali Agency — 3.1K views in 30 days), @morrisdogfood, and @karirdosencom.',
-    context:
-      'Includes live Google Sheets content planners, monthly posting schedules, hook/caption copywriting tracks, highlight cover systems, and CapCut video production pipelines.',
-    deliverables: ['Content Calendar', 'IG Grid & Reels', 'Copywriting Plan'],
-    tools: ['Google Sheets', 'CapCut', 'Canva & Figma'],
-    scopes: ['SISI Bali Agency', '@karirdosencom', '@morrisdogfood'],
-  },
-  {
-    index: 7,
-    room: 'portfolio',
+    room: 'design',
     title: 'EUPHORIA Guide Book',
     shortLabel: 'METHO CUP 2023 PUBLICATION',
     role: 'Product & Logo Design Publication',
     client: 'SMAK Methodist Jakarta',
     year: 'Nov 2023',
     discipline: 'Editorial Booklet',
-    imageUrl: '/assets/drive/works/08_euphoria_guidebook.jpg',
+    imageUrl: '/assets/drive/works/07_euphoria_guidebook.jpg',
     driveUrl:
       'https://drive.google.com/file/d/1PKAtw6rUcOE-GfTI1VzMTZTCDTTZczMd/view',
     description:
@@ -439,15 +509,15 @@ export const WORKS: readonly PortfolioWork[] = [
     scopes: ['Print Publication', 'Custom Lettering', 'Visual Identity'],
   },
   {
-    index: 8,
-    room: 'portfolio',
+    index: 7,
+    room: 'design',
     title: 'Merajut Rasa PP Bowl',
     shortLabel: 'PACKAGING DESIGN · FSRD',
     role: 'Packaging & Illustration Designer',
     client: 'PT Sumber Plastik Top × FSRD',
     year: '2026',
     discipline: 'Packaging Design',
-    imageUrl: '/assets/drive/works/09_merajut_rasa_bowl.jpg',
+    imageUrl: '/assets/drive/works/08_merajut_rasa_bowl.jpg',
     driveUrl:
       'https://drive.google.com/file/d/1NSlsx5PJ6Id39uo1ydJ-wQs-kPkc4UEE/view',
     description:
@@ -459,15 +529,15 @@ export const WORKS: readonly PortfolioWork[] = [
     scopes: ['Cultural Concept', 'Print Production', 'Competition Sheet'],
   },
   {
-    index: 9,
-    room: 'portfolio',
+    index: 8,
+    room: 'design',
     title: 'Bizception Cert Design',
     shortLabel: 'CERTIFICATE & MASCOT BRANDING',
     role: 'Media Creative Coordinator & Designer',
     client: 'HIMA HI-BIZ, PIB College',
     year: 'Des 2026',
     discipline: 'Certificate Branding',
-    imageUrl: '/assets/drive/works/10_bizception_cert_design.jpg',
+    imageUrl: '/assets/drive/works/09_bizception_cert_design.jpg',
     driveUrl:
       'https://drive.google.com/file/d/1PpG52Dsag1qHBWKmf-NdQP6G1rzJGYDW/view',
     relatedLinks: [
@@ -486,15 +556,15 @@ export const WORKS: readonly PortfolioWork[] = [
     scopes: ['Visual Design', 'PIB College Bali', 'HI-BIZ'],
   },
   {
-    index: 10,
-    room: 'portfolio',
+    index: 9,
+    room: 'design',
     title: 'Bizeption Guidebook',
     shortLabel: 'OFFICIAL CASE COMPETITION BOOK',
     role: 'Publication & Editorial Lead',
     client: 'PIB College × HI-BIZ × Jatiluwih',
     year: '2026',
     discipline: 'Editorial Design',
-    imageUrl: '/assets/drive/works/11_bizception_guidebook.jpg',
+    imageUrl: '/assets/drive/works/10_bizception_guidebook.jpg',
     driveUrl:
       'https://drive.google.com/file/d/1Sk1q_H0Vl5wNiEqdmTG--2mw4SCZBKHk/view',
     relatedLinks: [
@@ -512,8 +582,756 @@ export const WORKS: readonly PortfolioWork[] = [
     tools: ['Editorial Layout', 'Canva', 'Adobe Creative Suite'],
     scopes: ['Publication Design', 'National Competition', '2026'],
   },
+  {
+    index: 10,
+    room: 'design',
+    title: 'KMDGI 16 Illustration',
+    shortLabel: 'NATIONAL ILLUSTRATION ENTRY',
+    role: 'Illustrator & Character Artist',
+    client: 'KMDGI 16 · DKV UPI',
+    year: 'Nov 2026',
+    discipline: 'Digital Illustration',
+    imageUrl: '/assets/drive/works/11_kmdgi_16_illustration.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/17wH_YH4cqxJb0dzTR3aJepCKSG2DdA1X/view',
+    description:
+      'Official competition artwork submitted to KMDGI 16 (Kriyasana Mahasiswa Desain Grafis Indonesia) hosted by DKV UPI, portraying connected digital youth creativity.',
+    context:
+      'Playful cel-shaded character piece combining remote collaboration UI windows, data cards, and cosmic color energy.',
+    deliverables: ['Competition Artwork', 'Character Sheet', 'High-Res Print'],
+    tools: ['Digital Illustration', 'Adobe Creative Suite'],
+    scopes: ['KMDGI 16 Entry', 'Visual Storytelling', 'Character Art'],
+  },
+  {
+    index: 11,
+    room: 'design',
+    title: 'ASEAN In Our Hands',
+    shortLabel: 'CULTURAL & FUTURE ILLUSTRATION',
+    role: 'Lead Illustrator & Lettering Artist',
+    client: 'PIB College Digital & Creative Arts',
+    year: 'Nov 2026',
+    discipline: 'Editorial Illustration',
+    imageUrl: '/assets/drive/works/12_asean_in_our_hands.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1UexcrEDNPNzZtUGHUSpgN_9xzxN7vfP4/view',
+    description:
+      'Painted editorial illustration titled "ASEAN in Our Hands: The Future We Inherit" blending luminous sustainability motifs, clean energy turbines, and Indonesian ribbon framing.',
+    context:
+      'Signed by Clarice Dorien under PIB College School of Tourism, Digital & Creative Arts with custom gold hand-lettered display masthead.',
+    deliverables: ['Painted Key Visual', 'Custom Display Type', 'Exhibition Art'],
+    tools: ['Digital Painting', 'Typography', 'LightingFX'],
+    scopes: ['Regional Theme', 'Illustration', 'PIB College'],
+  },
+  {
+    index: 12,
+    room: 'design',
+    title: 'Tari Nandak Ajer · Tatra',
+    shortLabel: 'CULTURAL EVENT POSTER',
+    role: 'Event & Poster Designer',
+    client: 'Tatra SMAN 105 × ACHTDC 2026',
+    year: 'May 2026',
+    discipline: 'Event Poster',
+    imageUrl: '/assets/drive/works/13_tatra_nandak_ajer.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1G7H8fv-cbw79hvBvMma8nyIRXDkcfWm6/view',
+    description:
+      'High-detail promotional event poster supporting Tatra SMAN 105 traditional dance competition ("Memeluk Perbedaan, Membangun Persatuan") with warm golden temple atmospheric compositing.',
+    context:
+      'Pairs expressive dancer photo manipulation with gold filigree schedule badges (date, time, venue, HTM ticket callout).',
+    deliverables: ['Event Poster', 'Compositing', 'Schedule Layout'],
+    tools: ['Adobe Photoshop', 'Compositing', 'Canva'],
+    scopes: ['Cultural Event', 'Poster Design', 'Visual Hierarchy'],
+  },
+  {
+    index: 13,
+    room: 'design',
+    title: 'Hari Kartini 2026',
+    shortLabel: 'EDITORIAL COMMEMORATION POSTER',
+    role: 'Graphic Designer',
+    client: 'Editorial Commemoration',
+    year: 'Apr 2026',
+    discipline: 'Editorial Poster',
+    imageUrl: '/assets/drive/works/14_hari_kartini_2026.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1qvRjP71wlK6zGFGx2ox_h0FlUgrM1Mle/view',
+    description:
+      'Double-exposure tribute poster for Hari Kartini (21 April 2026), blending warm archival sepia tones, riverside heritage imagery, and flowing script lettering.',
+    context:
+      'Features Kartini’s iconic quote set beneath warm sunlit tones designed for social sharing and institutional commemoration.',
+    deliverables: ['Double-Exposure Poster', 'Quote Typography', 'Social Visual'],
+    tools: ['Adobe Photoshop', 'Photo Blending', 'Typography'],
+    scopes: ['Editorial Tribute', 'Photo Manipulation', 'Visual Direction'],
+  },
+  {
+    index: 14,
+    room: 'design',
+    title: 'Growbalization Mascot',
+    shortLabel: 'CHARACTER & STICKER ILLUSTRATION',
+    role: 'Mascot Illustrator',
+    client: 'Growbalization 2026',
+    year: '2026',
+    discipline: 'Character Art',
+    imageUrl: '/assets/drive/works/15_growbalization_mascot.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1PU1P3i2n0_-t42v7m-O52u_e6V2JmdoA/view',
+    relatedLinks: [
+      {
+        label: 'Full Mascot Growbalization Folder',
+        url: 'https://drive.google.com/drive/folders/1Fn7VfjlBaFusClGsf1UAymuy-y1j1YLb',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'Soft textured pastel cloud mascot illustration designed for Growbalization 2026 with expressive star crest and multi-pose character iterations.',
+    context:
+      'Crafted as a warm, approachable IP identity across 13 development sketches, digital illustrations, and social assets.',
+    deliverables: ['Character Mascot', 'Texture Brushes', 'Pose Variations'],
+    tools: ['Procreate / Digital Paint', 'Illustration'],
+    scopes: ['Mascot Design', 'Brand Character', '2026'],
+  },
+  {
+    index: 15,
+    room: 'design',
+    title: 'Tanjung Datuk Story',
+    shortLabel: 'ENVIRONMENTAL EDITORIAL POSTER',
+    role: 'Editorial & Campaign Designer',
+    client: 'Coastal Preservation Study',
+    year: '2026',
+    discipline: 'Environmental Poster',
+    imageUrl: '/assets/drive/works/16_tanjung_datuk_poster.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/13maGDovDelKesQ3pVFyVA5iFLLr5pXXG/view',
+    description:
+      'Vertical 9:16 editorial conservation poster for Perairan Tanjung Datuk ("Let’s save our island"), pairing bold condensed headline framing with coastal photography.',
+    context:
+      'Designed with high-legibility condensed sans-serif layering and atmospheric vignette grading for digital awareness storytelling.',
+    deliverables: ['9:16 Awareness Poster', 'Typography Lockup', 'Color Grade'],
+    tools: ['Canva', 'Adobe Photoshop', 'Layout'],
+    scopes: ['Campaign Visual', 'Story Format', 'Typography'],
+  },
 ];
 
+/* ---------------- ROOM 02: PORTFOLIO WEB & UI/UX FIGMA ---------------- */
+export const UIUX_WORKS: readonly PortfolioWork[] = [
+  {
+    index: 0,
+    room: 'uiux',
+    title: 'Lilit Artwear Mobile UI',
+    shortLabel: 'FIGMA · MOBILE E-COMMERCE & LINK HUB',
+    role: 'UI/UX & Social Experience Designer',
+    client: 'Lilit Artwear · SISI Bali Agency',
+    year: '2026',
+    discipline: 'Mobile UI / UX',
+    imageUrl: '/assets/drive/social/01_lilit_artwear_grid.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
+    boardSpec: {
+      variant: 'figma-mobile',
+      accent: '#4F46E5',
+      bgTint: '#F2EFFB',
+      frameTag: 'FIGMA · 390×844 MOBILE FLOW',
+      metrics: ['3-Tap Checkout', 'Linktree Funnel', 'Catalog & Pricelist UI'],
+      columns: ['Catalog Highlights', 'Link Hub Flow', 'DM Conversion'],
+    },
+    relatedLinks: [
+      {
+        label: 'Lilit Artwear Brand Brief & Strategy',
+        url: 'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
+        kind: 'Document',
+      },
+      {
+        label: 'SISI Bali Agency Content Folder',
+        url: 'https://drive.google.com/drive/folders/1xN01z43VgUfEcQUapTGcOXRCkgcHLquy',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'Mobile-first shopping and Linktree discovery flow designed for Lilit Artwear under SISI Bali Agency—connecting Instagram Highlights (Catalog & Pricelist) to streamlined inquiry & product detail views.',
+    context:
+      'Applies Figma responsive auto-layout and mobile UX hierarchy to turn IG profile visits (3.1K views in 30 days) into frictionless catalog browsing.',
+    deliverables: ['Mobile Wireframes', 'Figma Components', 'Linktree IA Flow'],
+    tools: ['Figma', 'Auto Layout', 'Mobile Prototyping'],
+    scopes: ['Fashion E-Commerce', 'User Journey', 'Conversion UI'],
+  },
+  {
+    index: 1,
+    room: 'uiux',
+    title: '3D Spatial Web Portfolio',
+    shortLabel: 'WEB DESIGN & BUILDING · THREE.JS + REACT',
+    role: 'Web Designer & UI Developer',
+    client: 'Clarice Dorien Personal Studio',
+    year: '2026',
+    discipline: 'Web Architecture',
+    imageUrl: '/assets/drive/works/01_vocreation_sinergi.jpg',
+    driveUrl: DRIVE_FOLDER_URL,
+    boardSpec: {
+      variant: 'figma-web',
+      accent: '#3A3550',
+      bgTint: '#EDEAF6',
+      frameTag: 'WEB BUILD · 1440×900 INTERACTIVE',
+      metrics: ['5 Curved Rooms', 'WebGL Spatial Nav', 'SEO & Mobile Ready'],
+      columns: ['3D Passage UI', 'Case Study Drawer', 'Responsive Breakpoints'],
+    },
+    description:
+      'Bespoke multi-room interactive web experience built around a 3D curved WebGL gallery corridor, combining editorial serif typography, case-study flyers, CV PDF rendering, and SEO-friendly structure.',
+    context:
+      'Translated Clarice’s Website Design & Building and UI/UX skillset into a tactile digital exhibition separating Design, Web & UI/UX, Social Media, Video, and Certificates.',
+    deliverables: ['UI System Design', 'Responsive Web App', 'Motion Transitions'],
+    tools: ['Figma', 'Website Design & Building', 'SEO'],
+    scopes: ['Spatial UX', 'Design System', 'Interactive Web'],
+  },
+  {
+    index: 2,
+    room: 'uiux',
+    title: 'Bizception Event Web Hub',
+    shortLabel: 'FIGMA · REGISTRATION & LIVE STREAM UI',
+    role: 'Digital Experience & Media PIC',
+    client: 'Bizception 2026 · PIB College',
+    year: '2026',
+    discipline: 'Event Web & Overlay UI',
+    imageUrl: '/assets/drive/works/02_bizception_invite.jpg',
+    driveUrl:
+      'https://drive.google.com/drive/folders/1QCrlMsIL1HSH4dUMgAoZ2x1RjZ_ZDME4',
+    boardSpec: {
+      variant: 'figma-web',
+      accent: '#2563EB',
+      bgTint: '#ECF2FC',
+      frameTag: 'FIGMA · EVENT HUB & 4K OVERLAYS',
+      metrics: ['QR Registration UX', '1080p/4K Live Borders', 'Mobile Guidebook'],
+      columns: ['Event Landing UI', 'Photobooth Frame UX', 'Stream Broadcast UI'],
+    },
+    relatedLinks: [
+      {
+        label: 'Live Stream Overlay Frames',
+        url: 'https://drive.google.com/drive/folders/1iWqZEeHLjzSTXTC0w-o8jPE6TNX_5MRs',
+        kind: 'Drive Folder',
+      },
+      {
+        label: 'Official Competition Guidebook',
+        url: 'https://drive.google.com/file/d/1Sk1q_H0Vl5wNiEqdmTG--2mw4SCZBKHk/view',
+        kind: 'PDF',
+      },
+    ],
+    description:
+      'Digital attendee touchpoint system for Bizception 2026 spanning QR-linked participant registration, interactive digital guidebook navigation, and 4K/1080p broadcast screen UI overlays.',
+    context:
+      'Engineered to give high-school competitors across Indonesia rapid access to timelines, submission links, and live stream stage graphics.',
+    deliverables: ['Web Information Flow', '4K Broadcast UI', 'Interactive Guidebook'],
+    tools: ['Figma', 'Canva', 'UI Overlay Systems'],
+    scopes: ['National Competition', 'Event Tech UX', 'PIB College'],
+  },
+  {
+    index: 3,
+    room: 'uiux',
+    title: 'Lunière Skincare Storefront',
+    shortLabel: 'FIGMA · LUXURY E-COMMERCE WEB UI',
+    role: 'UI/UX Product Designer',
+    client: 'Lunière Skincare (Web Concept)',
+    year: '2026',
+    discipline: 'E-Commerce UI',
+    imageUrl: '/assets/drive/works/04_luniere_serum.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/15WnOEGuA8b523rC5vTF11THKgnYW4Pk8/view',
+    boardSpec: {
+      variant: 'figma-web',
+      accent: '#7C3AED',
+      bgTint: '#F4EEFC',
+      frameTag: 'FIGMA · PRODUCT HERO & CART UI',
+      metrics: ['Hero Fold Study', 'Variant Selector UX', 'Skincare Routine Flow'],
+      columns: ['Above-the-Fold Hero', 'Ingredient Accordions', 'Quick Bag Drawer'],
+    },
+    description:
+      'High-conversion skincare product detail & landing page concept pairing Lunière’s regenerative serum hero visual with clean variant selection, ingredient accordions, and slide-over bag interaction.',
+    context:
+      'Balances luxury whitespace, editorial typography, and clear CTA contrast designed in Figma for beauty D2C web experiences.',
+    deliverables: ['Desktop Product UI', 'Design Tokens', 'Interactive Prototype'],
+    tools: ['Figma (UI/UX)', 'Adobe Photoshop', 'UX Writing'],
+    scopes: ['D2C E-Commerce', 'Design System', 'Responsive Grid'],
+  },
+  {
+    index: 4,
+    room: 'uiux',
+    title: '@karirdosencom Content UI',
+    shortLabel: 'EDITORIAL GRID & WEB SEO STRUCTURE',
+    role: 'UI Layout & SEO Content Designer',
+    client: '@karirdosencom',
+    year: '2026',
+    discipline: 'Design System & SEO',
+    imageUrl: '/assets/drive/works/06_kitchen_entrepreneur.jpg',
+    driveUrl:
+      'https://docs.google.com/spreadsheets/d/1k4y5NhHbrJLXmuGWmuk5H2uWgRJdnqgrEQUIcqoYuB4/edit?usp=sharing',
+    boardSpec: {
+      variant: 'figma-mobile',
+      accent: '#0F766E',
+      bgTint: '#EBF7F5',
+      frameTag: 'SYSTEM · CAROUSEL & WEB UX',
+      metrics: ['Modular Card Grid', 'Readable Academic UI', 'SEO Keyword Hooks'],
+      columns: ['Slide 01 Hook Layout', 'Micro-Typography Grid', 'Web Link Funnel'],
+    },
+    relatedLinks: [
+      {
+        label: 'CP 2026 — @KARIRDOSENCOM Sheet',
+        url: 'https://docs.google.com/spreadsheets/d/1k4y5NhHbrJLXmuGWmuk5H2uWgRJdnqgrEQUIcqoYuB4/edit?usp=sharing',
+        kind: 'Google Sheets',
+      },
+    ],
+    description:
+      'Reusable modular typography and UI template system for @karirdosencom—structuring dense Indonesian academic & lecturer career guidance into scannable swipe cards and SEO web funnels.',
+    context:
+      'Unifies typographic contrast, reading progress indicators, and clear CTAs across daily carousel posts and web landing touchpoints.',
+    deliverables: ['UI Card System', 'Information Hierarchy', 'SEO Content Mapping'],
+    tools: ['Figma', 'SEO Copywriting', 'Design Systems'],
+    scopes: ['EdTech UI/UX', 'Readability', '@karirdosencom'],
+  },
+];
+
+/* ---------------- ROOM 03: PORTFOLIO SOCIAL MEDIA ---------------- */
+export const SOCIAL_WORKS: readonly PortfolioWork[] = [
+  {
+    index: 0,
+    room: 'social',
+    title: 'Lilit Artwear · IG Grid',
+    shortLabel: 'SISI BALI AGENCY · 3.1K VIEWS / 30D',
+    role: 'Social Media Strategist & Content Creator',
+    client: 'Lilit Artwear (SISI Bali Agency)',
+    year: '2026',
+    discipline: 'Instagram Growth',
+    imageUrl: '/assets/drive/social/01_lilit_artwear_grid.jpg',
+    driveUrl:
+      'https://drive.google.com/drive/folders/1xN01z43VgUfEcQUapTGcOXRCkgcHLquy',
+    relatedLinks: [
+      {
+        label: 'Lilit Artwear Account Plan Doc',
+        url: 'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
+        kind: 'Drive File',
+      },
+      {
+        label: 'Template Calendar & Content Planner (@Clarice)',
+        url: 'https://docs.google.com/spreadsheets/d/1EkXw5S0b-cAqKe-8bo9tIA1YTL3noimFxi3ujs2m6tA/edit?usp=sharing',
+        kind: 'Google Sheets',
+      },
+      {
+        label: 'SISI Bali Agency Drive Folder',
+        url: 'https://drive.google.com/drive/folders/1xN01z43VgUfEcQUapTGcOXRCkgcHLquy',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'End-to-end Instagram launch & editorial visual direction for Bali scarf & artwear label Lilit Artwear (@lilit.artwear_) under SISI Bali Agency—generating 3.1K organic views in its first 30 days.',
+    context:
+      'Managed brand tone, flat-lay product photography aesthetic, Catalog & Pricelist Highlight architecture, Linktree bio conversion, and Reels scheduling.',
+    deliverables: ['IG Grid Direction', '30-Day Launch Plan', 'Reels & Carousels'],
+    tools: ['Instagram Insights', 'CapCut', 'Canva & Figma'],
+    scopes: ['SISI Bali Agency', 'Fashion Brand', '3.1K Views'],
+  },
+  {
+    index: 1,
+    room: 'social',
+    title: 'Lilit Artwear · Bio & Highlights',
+    shortLabel: 'PROFILE SYSTEM · CATALOG & PRICELIST',
+    role: 'Social Media Architect',
+    client: 'Lilit Artwear · Bali',
+    year: '2026',
+    discipline: 'Account Architecture',
+    imageUrl: '/assets/drive/social/02_lilit_artwear_profile.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
+    relatedLinks: [
+      {
+        label: 'New Acc LILIT ARTWEAR Document',
+        url: 'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
+        kind: 'Drive File',
+      },
+      {
+        label: 'SISI Bali Agency Drive Folder',
+        url: 'https://drive.google.com/drive/folders/1xN01z43VgUfEcQUapTGcOXRCkgcHLquy',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'Live Instagram profile optimization for @lilit.artwear_ featuring curated Catalog & Pricelist story highlights, clean luxury silk-scarf carousel covers, and direct collaboration routing.',
+    context:
+      'Documented brand setup, bio copywriting ("Partnering with SISI BALI · Based in Bali"), and customer journey milestones.',
+    deliverables: ['Profile Revamp', 'Highlight Covers', 'Bio Copywriting'],
+    tools: ['Instagram Business', 'Canva', 'Brand Positioning'],
+    scopes: ['Bali Clothing Brand', 'Organic Funnel', 'Highlight UI'],
+  },
+  {
+    index: 2,
+    room: 'social',
+    title: '@karirdosencom · CP 2026',
+    shortLabel: 'FREELANCE CONTENT PLANNER · GOOGLE SHEETS',
+    role: 'Social Media Specialist (Freelance)',
+    client: '@karirdosencom',
+    year: '2026',
+    discipline: 'Content Plan & Copy',
+    imageUrl: '/assets/drive/social/01_lilit_artwear_grid.jpg',
+    driveUrl:
+      'https://docs.google.com/spreadsheets/d/1k4y5NhHbrJLXmuGWmuk5H2uWgRJdnqgrEQUIcqoYuB4/edit?usp=sharing',
+    actionLabel: 'OPEN CONTENT PLAN',
+    boardSpec: {
+      variant: 'sheet-calendar',
+      accent: '#B45309',
+      bgTint: '#FEF6EA',
+      frameTag: 'GOOGLE SHEETS · CP 2026 @KARIRDOSENCOM',
+      metrics: ['Daily Content Pillars', 'Hook & Script Copy', 'Publish Status Tracker'],
+      columns: ['DATE / PILLAR', 'HOOK & FORMAT', 'CAPTION & CTA'],
+    },
+    relatedLinks: [
+      {
+        label: 'Open CP 2026 — @KARIRDOSENCOM (Sheet)',
+        url: 'https://docs.google.com/spreadsheets/d/1k4y5NhHbrJLXmuGWmuk5H2uWgRJdnqgrEQUIcqoYuB4/edit?usp=sharing',
+        kind: 'Google Sheets',
+      },
+      {
+        label: '@KARIRDOSENCOM Drive Folder',
+        url: 'https://drive.google.com/drive/folders/1NytYd-OoOe6z41fe4TC1n_nF0Z9XUHqA',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'Full 2026 monthly Content Plan (CP) and daily social media production system for @karirdosencom—managing educational lecturer career reels, carousel copywriting, scripts, and visual templates.',
+    context:
+      'As Freelance Social Media Specialist (per CV), handled end-to-end daily posts from shooting and CapCut editing to educational caption hooks tailored for Indonesian academics.',
+    deliverables: ['2026 Content Plan', 'Daily Reels & Carousels', 'Academic Copywriting'],
+    tools: ['Google Sheets', 'CapCut', 'Canva & Adobe'],
+    scopes: ['@karirdosencom', 'Freelance 2026', 'End-to-End Posts'],
+  },
+  {
+    index: 3,
+    room: 'social',
+    title: '@morrisdogfood · CP 2026',
+    shortLabel: 'PET BRAND CONTENT PLANNER · SHEETS',
+    role: 'Social Media Specialist (Freelance)',
+    client: '@morrisdogfood',
+    year: '2026',
+    discipline: 'Pet Brand Social',
+    imageUrl: '/assets/drive/social/02_lilit_artwear_profile.jpg',
+    driveUrl:
+      'https://docs.google.com/spreadsheets/d/1SMAdI6oH1F9bFtv0zjnubfeBJ3LdSZiXI8RdTAuh4gc/edit?usp=sharing',
+    actionLabel: 'OPEN CONTENT PLAN',
+    boardSpec: {
+      variant: 'sheet-calendar',
+      accent: '#C2410C',
+      bgTint: '#FDF1EB',
+      frameTag: 'GOOGLE SHEETS · CP 2026 @MORRISDOGFOOD',
+      metrics: ['Dog Nutrition Pillars', 'Reels & Story Flows', 'Brand Consistency'],
+      columns: ['CAMPAIGN WEEK', 'SHOOT / EDIT SPEC', 'PET OWNER HOOK'],
+    },
+    relatedLinks: [
+      {
+        label: 'Open CP 2026 — @MORRISDOGFOOD (Sheet)',
+        url: 'https://docs.google.com/spreadsheets/d/1SMAdI6oH1F9bFtv0zjnubfeBJ3LdSZiXI8RdTAuh4gc/edit?usp=sharing',
+        kind: 'Google Sheets',
+      },
+      {
+        label: '@MORRISDOGFOOD Drive Folder',
+        url: 'https://drive.google.com/drive/folders/19_SDu6382O0ZFV6MZIjq1I3YvnA61js-',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'Structured 2026 Social Media Content Plan and visual identity pipeline for @morrisdogfood—combining engaging pet-care storytelling, short-form product shoots, and consistent brand layouts.',
+    context:
+      'Built playful scripts, feeding-guide hooks, and daily video assets to grow trust and engagement among dog owners.',
+    deliverables: ['CP 2026 Spreadsheet', 'Shooting & Editing', 'Caption Scripts'],
+    tools: ['Google Sheets', 'CapCut', 'Graphic Design'],
+    scopes: ['@morrisdogfood', 'Pet Nutrition', 'Daily Production'],
+  },
+  {
+    index: 4,
+    room: 'social',
+    title: 'Calendar & Planner Template',
+    shortLabel: 'CUSTOM AGENCY SYSTEM BY @CLARICE',
+    role: 'Social Media System Creator',
+    client: 'SISI Bali Agency · @Clarice',
+    year: '2026',
+    discipline: 'Content Calendar',
+    imageUrl: '/assets/drive/social/01_lilit_artwear_grid.jpg',
+    driveUrl:
+      'https://docs.google.com/spreadsheets/d/1EkXw5S0b-cAqKe-8bo9tIA1YTL3noimFxi3ujs2m6tA/edit?usp=sharing',
+    actionLabel: 'OPEN TEMPLATE SHEET',
+    boardSpec: {
+      variant: 'sheet-calendar',
+      accent: '#9D174D',
+      bgTint: '#FCEEF4',
+      frameTag: 'GOOGLE SHEETS · PLANNER BY @CLARICE',
+      metrics: ['Monthly Grid Matrix', 'Pillar & Format Mix', 'KPI & Review Log'],
+      columns: ['SCHEDULE TRACK', 'FORMAT & ASSET', 'APPROVAL STATUS'],
+    },
+    relatedLinks: [
+      {
+        label: 'Template Calendar & Content Planner (@Clarice)',
+        url: 'https://docs.google.com/spreadsheets/d/1EkXw5S0b-cAqKe-8bo9tIA1YTL3noimFxi3ujs2m6tA/edit?usp=sharing',
+        kind: 'Google Sheets',
+      },
+      {
+        label: 'Draf Content Plan XYZ Team',
+        url: 'https://docs.google.com/spreadsheets/d/1Plh3eakm_2N_KkPe9tXFNTuZLG1dXpk7Zau9RwuYsfA/edit?usp=sharing',
+        kind: 'Google Sheets',
+      },
+    ],
+    description:
+      'Reusable Master Content Calendar & Workflow Planner created by Clarice for agency clients—organizing monthly posting dates, content pillars, visual references, and copy approvals in one sheet.',
+    context:
+      'Built to streamline collaboration between photographers, video editors, copywriters, and client stakeholders across SISI Bali Agency campaigns.',
+    deliverables: ['Master Sheet Template', 'Workflow SOP', 'Pillar Matrix'],
+    tools: ['Google Sheets', 'Content Strategy', 'Agency Ops'],
+    scopes: ['Agency Template', 'Editorial Workflow', 'Multi-Client'],
+  },
+  {
+    index: 5,
+    room: 'social',
+    title: 'XYZ Team Content Draft',
+    shortLabel: 'COLLABORATIVE CAMPAIGN PLANNER',
+    role: 'Content Strategist & Copywriter',
+    client: 'XYZ Team · SISI Bali Agency',
+    year: '2026',
+    discipline: 'Campaign Planning',
+    imageUrl: '/assets/drive/social/02_lilit_artwear_profile.jpg',
+    driveUrl:
+      'https://docs.google.com/spreadsheets/d/1Plh3eakm_2N_KkPe9tXFNTuZLG1dXpk7Zau9RwuYsfA/edit?usp=sharing',
+    actionLabel: 'OPEN CAMPAIGN SHEET',
+    boardSpec: {
+      variant: 'sheet-calendar',
+      accent: '#7C2D12',
+      bgTint: '#FBF0EA',
+      frameTag: 'GOOGLE SHEETS · DRAF CONTENT PLAN XYZ',
+      metrics: ['Team Sprint Planner', 'Content Hooks', 'Production Queue'],
+      columns: ['SPRINT TOPIC', 'PIC & TIMELINE', 'DELIVERABLE LINK'],
+    },
+    relatedLinks: [
+      {
+        label: 'Open Draf Content Plan XYZ Team',
+        url: 'https://docs.google.com/spreadsheets/d/1Plh3eakm_2N_KkPe9tXFNTuZLG1dXpk7Zau9RwuYsfA/edit?usp=sharing',
+        kind: 'Google Sheets',
+      },
+      {
+        label: 'SISI Bali Agency Content Folder',
+        url: 'https://drive.google.com/drive/folders/1xN01z43VgUfEcQUapTGcOXRCkgcHLquy',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'Shared campaign content plan drafted for the XYZ Team—coordinating concept ideation, weekly editorial angles, visual briefs, and cross-team publication deadlines.',
+    context:
+      'Connects creative direction with measurable posting cadence inside SISI Bali Agency’s multi-brand workflow.',
+    deliverables: ['Team Content Draft', 'Brief Matrix', 'Editorial Roadmap'],
+    tools: ['Google Sheets', 'Copywriting', 'Team Coordination'],
+    scopes: ['Collaborative Plan', 'SISI Bali', 'Content Ops'],
+  },
+];
+
+/* ---------------- ROOM 04: PORTFOLIO VIDEO ---------------- */
+export const VIDEO_WORKS: readonly PortfolioWork[] = [
+  {
+    index: 0,
+    room: 'video',
+    title: 'The Call of Arunika',
+    shortLabel: '3D AI ANIMATED SHORT FILM',
+    role: 'AI Film Director & Editor',
+    client: 'Beyond the Horizon · AI Portfolio',
+    year: '2026',
+    discipline: 'AI Short Film',
+    imageUrl: '/assets/drive/videos/01_arunika.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1zcVJgtUV-MS0Fbo9vkRTyJ1WodraaYYx/view',
+    actionLabel: 'WATCH VIDEO IN DRIVE',
+    relatedLinks: [
+      {
+        label: 'Portofolio Video AI Folder',
+        url: 'https://drive.google.com/drive/folders/1Ct_kfi4QfcHt75dNPEu8geO-yeJcvUZE',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'Stylized 3D AI animated short film titled "Beyond the Horizon: The Call of Arunika", weaving generative cinema framing, expressive lighting, sound design, and narrative pacing.',
+    context:
+      'Part of Clarice’s dedicated AI Video Portfolio showcasing generative storytelling pipelines paired with CapCut editorial finishing.',
+    deliverables: ['AI Short Film', 'Sound & Pacing', 'Color Grading'],
+    tools: ['AI Video Tools', 'CapCut', 'Storyboarding'],
+    scopes: ['AI Filmmaking', '3D Stylization', 'Narrative Edit'],
+  },
+  {
+    index: 1,
+    room: 'video',
+    title: 'Film AI: Cincin Elora',
+    shortLabel: 'VERTICAL AI NARRATIVE FILM · BALI',
+    role: 'AI Director, Writer & Editor',
+    client: 'Original AI Narrative Film',
+    year: '2026',
+    discipline: 'AI Narrative Reel',
+    imageUrl: '/assets/drive/videos/02_cincin_elora.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1p0xcXHGrm6nV8wRIEyKyfxV8zrDHxggZ/view',
+    actionLabel: 'WATCH VIDEO IN DRIVE',
+    relatedLinks: [
+      {
+        label: 'Portofolio Video AI Folder',
+        url: 'https://drive.google.com/drive/folders/1Ct_kfi4QfcHt75dNPEu8geO-yeJcvUZE',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'Vertical 9:16 AI narrative film "Cincin Elora" set in a lush tropical garden courtyard—featuring consistent character continuity, emotive dialogue pacing, and jewelry prop storytelling.',
+    context:
+      'Crafted specifically for mobile-first Reels viewing with seamless scene cuts, ambient atmosphere, and subtitle legibility.',
+    deliverables: ['Vertical AI Film', 'Character Continuity', 'Reel Edit'],
+    tools: ['AI Cinema Pipeline', 'CapCut', 'Prompt Direction'],
+    scopes: ['Vertical Cinema', 'Bali Aesthetic', 'Storytelling'],
+  },
+  {
+    index: 2,
+    room: 'video',
+    title: 'BPC: Kakak x Adek',
+    shortLabel: 'AI SHORT DRAMA · STORYTELLING',
+    role: 'Director & Video Editor',
+    client: 'BPC Video Campaign',
+    year: '2026',
+    discipline: 'AI Drama Reel',
+    imageUrl: '/assets/drive/videos/03_bpc_kakak_adek.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1XMn9w1L8YrPFgkJE00gVHTKBr8xDfUeV/view',
+    actionLabel: 'WATCH VIDEO IN DRIVE',
+    description:
+      'Character-driven AI short drama "Kakak x Adek" built around sibling dialogue, comedic timing, and expressive facial framing.',
+    context:
+      'Demonstrates conversational AI video direction, reaction cuts, and audio-visual lip/tempo synchronization.',
+    deliverables: ['Short Drama Video', 'Dialogue Edit', 'Pacing Cut'],
+    tools: ['AI Video Generation', 'CapCut', 'Audio Sync'],
+    scopes: ['Character Acting', 'Scriptwriting', 'Short Form'],
+  },
+  {
+    index: 3,
+    room: 'video',
+    title: 'Siloam Hospital Visual',
+    shortLabel: 'HEALTHCARE COMMERCIAL · AI VIDEO',
+    role: 'Commercial Video Creator',
+    client: 'Siloam (Campaign Study)',
+    year: '2026',
+    discipline: 'Brand Commercial',
+    imageUrl: '/assets/drive/videos/04_siloam.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1QWhvHdhBlBPCrUFOcaMGk7e24CLQTLLv/view',
+    actionLabel: 'WATCH VIDEO IN DRIVE',
+    description:
+      'Bright, reassuring healthcare commercial video for Siloam Hospital highlighting attentive modern medical service and clean clinical spaces.',
+    context:
+      'Blends warm natural lighting aesthetics with crisp brand-safe commercial composition and clear visual reassurance.',
+    deliverables: ['Brand Commercial', 'Shot Sequencing', 'Color Balance'],
+    tools: ['AI Commercial Studio', 'CapCut', 'Brand Direction'],
+    scopes: ['Healthcare Ads', 'Commercial Spec', 'Visual Trust'],
+  },
+  {
+    index: 4,
+    room: 'video',
+    title: 'Reuse Booth Loop v3',
+    shortLabel: 'MOTION UI LOOP · SUSTAINABILITY',
+    role: 'Motion & Loop Designer',
+    client: 'Interactive Booth Visual',
+    year: '2026',
+    discipline: 'Motion UI Loop',
+    imageUrl: '/assets/drive/videos/05_reuse_booth_loop.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1GUkV3KrU7elocis6QizJCUQtyE5iRCVr/view',
+    actionLabel: 'WATCH VIDEO IN DRIVE',
+    description:
+      'Seamless ambient display loop ("smarter se...") built for an eco-tech installation booth, combining glowing emerald search UI typography with atmospheric particles.',
+    context:
+      'Engineered to play cleanly on repeat across exhibition screens while reinforcing smart, sustainable brand messaging.',
+    deliverables: ['Seamless MP4 Loop', 'Search UI Motion', 'Exhibition Visual'],
+    tools: ['Motion Graphics', 'After Effects / CapCut'],
+    scopes: ['Booth Display', 'UI Animation', 'Looping Visual'],
+  },
+  {
+    index: 5,
+    room: 'video',
+    title: 'The Rally AI Film',
+    shortLabel: 'CAPCUT AI · SPORTS REEL',
+    role: 'Video Editor & AI Producer',
+    client: 'Padel Sports AI Study',
+    year: '2026',
+    discipline: 'Sports Motion Reel',
+    imageUrl: '/assets/drive/videos/06_the_rally_ai.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1qFFShwF78artGDg3MVeu12YrWfj1M3CD/view',
+    actionLabel: 'WATCH VIDEO IN DRIVE',
+    description:
+      'Fast-paced AI sports short set inside an indoor blue padel arena—combining dynamic camera movement, dialogue captions, and rhythmic action cutting in CapCut.',
+    context:
+      'Highlights spatial depth generation and energetic athletic pacing for modern lifestyle & sports social feeds.',
+    deliverables: ['Sports AI Reel', 'Subtitle Timing', 'SFX Pass'],
+    tools: ['CapCut AI', 'Sound Effects', 'Dynamic Cuts'],
+    scopes: ['Sports Content', 'Padel Court', 'Social Reel'],
+  },
+  {
+    index: 6,
+    room: 'video',
+    title: 'Opening Speech Bumper',
+    shortLabel: 'AFTER EFFECTS / MOTION GRAPHICS',
+    role: 'Motion Graphic Designer',
+    client: 'Event Stage Production',
+    year: '2026',
+    discipline: 'Stage Bumper',
+    imageUrl: '/assets/drive/videos/07_bumper_opening.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1v5K116tbuHtIcKdoURJvRTKu3pwSrhVO/view',
+    actionLabel: 'WATCH VIDEO IN DRIVE',
+    relatedLinks: [
+      {
+        label: 'Portofolio Videos Folder',
+        url: 'https://drive.google.com/drive/folders/18WS4XcD-5gCq2N5y0UmEeU-e0qfVUrCT',
+        kind: 'Drive Folder',
+      },
+      {
+        label: 'Adobe After Effects Project (.aep)',
+        url: 'https://drive.google.com/file/d/1gg0D_oBMPvWKfrmP85C-Dug8ul4gP3x7/view',
+        kind: 'After Effects',
+      },
+    ],
+    description:
+      'High-energy radial starburst stage bumper animation created to kick off event opening speeches with bold electric-blue kinetic geometry.',
+    context:
+      'Built for live event LED projection alongside full After Effects (.aep) keyframe choreography and audio hit markers.',
+    deliverables: ['Stage LED Bumper', 'Kinetic Vectors', 'Audio Hit Sync'],
+    tools: ['Adobe After Effects', 'Illustrator', 'Motion'],
+    scopes: ['Live Event Stage', 'Broadcast Bumper', 'Kinetic Graphics'],
+  },
+  {
+    index: 7,
+    room: 'video',
+    title: 'UAS Motion Reel · Clarice',
+    shortLabel: 'ADOBE AFTER EFFECTS PROJECT',
+    role: 'Motion & Animation Student',
+    client: 'PIB College · Final Exam Motion',
+    year: '2026',
+    discipline: '2D Motion Graphics',
+    imageUrl: '/assets/drive/videos/08_uas_motion_clarice.jpg',
+    driveUrl:
+      'https://drive.google.com/file/d/1muZw-20ajdG2bTvM-vphodZhpufK0YvS/view',
+    actionLabel: 'WATCH VIDEO IN DRIVE',
+    relatedLinks: [
+      {
+        label: 'After Effects Source File (.aep)',
+        url: 'https://drive.google.com/file/d/1vc3HupZnrdzJlLrNVWvoY2eXt-jz4BzA/view',
+        kind: 'After Effects',
+      },
+      {
+        label: 'All Videos Folder',
+        url: 'https://drive.google.com/drive/folders/18WS4XcD-5gCq2N5y0UmEeU-e0qfVUrCT',
+        kind: 'Drive Folder',
+      },
+    ],
+    description:
+      'University motion-graphics exam piece pairing vibrant violet radial bursts, shape-layer morphs, and smooth speed-graph easing curves.',
+    context:
+      'Produced natively in Adobe After Effects with clean nested compositions, custom palettes, and rhythmic transitions.',
+    deliverables: ['MP4 Motion Reel', 'After Effects .aep', 'Shape Rigging'],
+    tools: ['Adobe After Effects', 'Speed Graph Easing', 'Color'],
+    scopes: ['Motion Exam', '2D Vector Animation', 'PIB College'],
+  },
+];
+
+/* ---------------- ROOM 05: CERTIFICATES ---------------- */
 export const CERTIFICATES: readonly PortfolioWork[] = [
   {
     index: 0,
@@ -664,8 +1482,31 @@ export const CERTIFICATES: readonly PortfolioWork[] = [
   },
 ];
 
+export const WORKS: readonly PortfolioWork[] = DESIGN_WORKS;
+
 export function getRoomItems(room: RoomId): readonly PortfolioWork[] {
-  return room === 'certificates' ? CERTIFICATES : WORKS;
+  switch (room) {
+    case 'design':
+      return DESIGN_WORKS;
+    case 'uiux':
+      return UIUX_WORKS;
+    case 'social':
+      return SOCIAL_WORKS;
+    case 'video':
+      return VIDEO_WORKS;
+    case 'certificates':
+      return CERTIFICATES;
+  }
+}
+
+export function getAllPortfolioItems(): PortfolioWork[] {
+  return [
+    ...DESIGN_WORKS,
+    ...UIUX_WORKS,
+    ...SOCIAL_WORKS,
+    ...VIDEO_WORKS,
+    ...CERTIFICATES,
+  ];
 }
 
 export const PRESENTATION_OPTIONS = [
