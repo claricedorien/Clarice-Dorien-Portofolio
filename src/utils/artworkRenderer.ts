@@ -111,6 +111,339 @@ function drawCoverImage(
   ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
 }
 
+const CREWREADY_EXTRA_URLS = [
+  '/assets/web/crewready_hero.jpg',
+  '/assets/web/crewready_char.png',
+  '/assets/web/crewready_logo.png',
+  '/assets/web/crewready_map.jpg',
+] as const;
+
+function drawWrappedText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  lineHeight: number,
+): number {
+  const words = text.split(' ');
+  let line = '';
+  let curY = y;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? `${line} ${words[i]}` : words[i];
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, curY);
+      line = words[i];
+      curY += lineHeight;
+    } else {
+      line = test;
+    }
+  }
+  if (line) {
+    ctx.fillText(line, x, curY);
+    curY += lineHeight;
+  }
+  return curY;
+}
+
+function drawCrewReadyStage(
+  ctx: CanvasRenderingContext2D,
+  item: PortfolioWork,
+  stageX: number,
+  stageY: number,
+  stageW: number,
+  stageH: number,
+) {
+  const heroImg = imageCache.get('/assets/web/crewready_hero.jpg') ?? null;
+  const charImg = imageCache.get('/assets/web/crewready_char.png') ?? null;
+  const logoImg = imageCache.get('/assets/web/crewready_logo.png') ?? null;
+  const mapImg = imageCache.get('/assets/web/crewready_map.jpg') ?? null;
+
+  ctx.fillStyle = '#E9F4F4';
+  ctx.fillRect(stageX, stageY, stageW, stageH);
+
+  // Outer browser window
+  const wx = stageX + 20;
+  const wy = stageY + 22;
+  const ww = stageW - 40; // 568
+  const wh = stageH - 122; // 616
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 72, 80, 0.18)';
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 8;
+  ctx.fillStyle = '#FFFFFF';
+  drawRoundedRect(ctx, wx, wy, ww, wh, 14);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.strokeStyle = 'rgba(0, 72, 80, 0.16)';
+  ctx.lineWidth = 1.5;
+  drawRoundedRect(ctx, wx, wy, ww, wh, 14);
+  ctx.stroke();
+
+  // Browser chrome
+  ctx.fillStyle = '#F3F8F8';
+  drawRoundedRect(ctx, wx + 1, wy + 1, ww - 2, 34, 13);
+  ctx.fill();
+  ctx.fillRect(wx + 1, wy + 18, ww - 2, 17);
+
+  ['#E88B84', '#ECC46B', '#7CC68A'].forEach((dot, i) => {
+    ctx.fillStyle = dot;
+    ctx.beginPath();
+    ctx.arc(wx + 18 + i * 14, wy + 18, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.fillStyle = 'rgba(0, 72, 80, 0.72)';
+  ctx.font = '500 11px "DM Mono", ui-monospace, monospace';
+  ctx.fillText('crewready-inky.vercel.app', wx + 68, wy + 22);
+
+  // Juara 3 pill right side of chrome bar
+  ctx.fillStyle = '#00A888';
+  drawRoundedRect(ctx, wx + ww - 148, wy + 8, 136, 19, 9);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '500 10px "DM Mono", ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('JUARA 3 NASIONAL', wx + ww - 80, wy + 21);
+  ctx.textAlign = 'left';
+
+  // Hero Screen (#scr-title exact layout)
+  const sx = wx + 1;
+  const sy = wy + 35;
+  const sw = ww - 2;
+  const sh = 358;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(sx, sy, sw, sh);
+  ctx.clip();
+
+  ctx.fillStyle = '#bfe3ec';
+  ctx.fillRect(sx, sy, sw, sh);
+
+  if (heroImg && heroImg.naturalWidth > 0) {
+    drawCoverImage(ctx, heroImg, sx, sy, sw, sh);
+  }
+
+  // Soft legibility sky wash on the left half (matching web contrast)
+  const grad = ctx.createLinearGradient(sx, sy, sx + sw * 0.78, sy);
+  grad.addColorStop(0, 'rgba(191, 227, 236, 0.76)');
+  grad.addColorStop(0.65, 'rgba(191, 227, 236, 0.34)');
+  grad.addColorStop(1, 'rgba(191, 227, 236, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(sx, sy, sw, sh);
+
+  // Recruiter character right side (#title-char)
+  if (charImg && charImg.naturalWidth > 0) {
+    const chRatio = charImg.naturalWidth / charImg.naturalHeight;
+    const chH = sh * 0.94;
+    const chW = chH * chRatio;
+    const chX = sx + sw - chW - 14;
+    const chY = sy + sh - chH + 8;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 72, 80, 0.25)';
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 8;
+    ctx.drawImage(charImg, chX, chY, chW, chH);
+    ctx.restore();
+  }
+
+  // Left Copy Column (.title-copy)
+  const lx = sx + 28;
+  const maxCopyW = 308;
+
+  // Logo icon + CrewReady wordmark
+  if (logoImg && logoImg.naturalWidth > 0) {
+    ctx.drawImage(logoImg, lx, sy + 28, 34, 34);
+  }
+  ctx.font = '800 22px system-ui, -apple-system, sans-serif';
+  ctx.fillStyle = '#004850';
+  const crewW = ctx.measureText('Crew').width;
+  ctx.fillText('Crew', lx + 42, sy + 52);
+  ctx.fillStyle = '#00A888';
+  ctx.fillText('Ready', lx + 42 + crewW, sy + 52);
+
+  // H1 Exact headline from crewready-inky.vercel.app
+  ctx.fillStyle = '#004850';
+  ctx.font = '800 24px system-ui, -apple-system, sans-serif';
+  const nextY = drawWrappedText(
+    ctx,
+    'Latihan ngomong sama tamu, sebelum ketemu tamu beneran.',
+    lx,
+    sy + 94,
+    maxCopyW,
+    29,
+  );
+
+  // Subtitle
+  ctx.fillStyle = '#24585E';
+  ctx.font = '500 13.5px system-ui, -apple-system, sans-serif';
+  const subEndY = drawWrappedText(
+    ctx,
+    'Roleplay suara dengan tamu dan rekruter AI: dari hotel di Bali sampai wawancara kapal pesiar.',
+    lx,
+    nextY + 8,
+    maxCopyW,
+    18,
+  );
+
+  // Action buttons: Primary 3D Teal "Mulai latihan" + Translucent White "Lihat demo"
+  const btnY = subEndY + 12;
+  ctx.fillStyle = '#00705C';
+  drawRoundedRect(ctx, lx, btnY + 4, 146, 38, 11);
+  ctx.fill();
+  ctx.fillStyle = '#00A888';
+  drawRoundedRect(ctx, lx, btnY, 146, 38, 11);
+  ctx.fill();
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 13.5px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Mulai latihan', lx + 73, btnY + 24);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+  drawRoundedRect(ctx, lx + 156, btnY + 1, 112, 38, 11);
+  ctx.fill();
+  ctx.fillStyle = '#004850';
+  ctx.fillText('Lihat demo', lx + 212, btnY + 25);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#3A6B70';
+  ctx.font = '500 11px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Gratis · pakai Chrome dan headset', lx, btnY + 58);
+
+  ctx.restore();
+
+  // Bottom mini-screens inside browser (#scr-map + #scr-session HUD)
+  const subY = sy + sh + 16;
+  const cardW = (ww - 48) / 2;
+  const cardH = wh - (subY - wy) - 18;
+
+  // Mini Card 1: Career Map (#scr-map)
+  const mX = wx + 18;
+  ctx.fillStyle = '#E9F4F1';
+  drawRoundedRect(ctx, mX, subY, cardW, cardH, 10);
+  ctx.fill();
+  ctx.strokeStyle = '#DCEFEB';
+  ctx.lineWidth = 1;
+  drawRoundedRect(ctx, mX, subY, cardW, cardH, 10);
+  ctx.stroke();
+
+  if (mapImg && mapImg.naturalWidth > 0) {
+    ctx.save();
+    drawRoundedRect(ctx, mX + 10, subY + 10, cardW - 20, cardH - 58, 8);
+    ctx.clip();
+    drawCoverImage(ctx, mapImg, mX + 10, subY + 10, cardW - 20, cardH - 58);
+    // Career route pins overlay
+    ctx.strokeStyle = '#F5B82E';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(mX + 76, subY + 86);
+    ctx.lineTo(mX + 122, subY + 62);
+    ctx.lineTo(mX + 164, subY + 108);
+    ctx.lineTo(mX + 214, subY + 114);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    [
+      [mX + 76, subY + 86],
+      [mX + 122, subY + 62],
+      [mX + 164, subY + 108],
+      [mX + 214, subY + 114],
+    ].forEach(([px, py], i) => {
+      ctx.fillStyle = i === 0 ? '#00A888' : '#F26B4F';
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+  ctx.fillStyle = '#06343A';
+  ctx.font = '700 13px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Career Map · Bali → Cruise', mX + 12, subY + cardH - 27);
+  ctx.fillStyle = '#557A7E';
+  ctx.font = '500 10.5px "DM Mono", ui-monospace, monospace';
+  ctx.fillText('JOB READINESS PASSPORT', mX + 12, subY + cardH - 11);
+
+  // Mini Card 2: AI Roleplay HUD (#scr-session)
+  const hX = mX + cardW + 12;
+  ctx.fillStyle = '#00262C';
+  drawRoundedRect(ctx, hX, subY, cardW, cardH, 10);
+  ctx.fill();
+
+  // Mood Meter Pill
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+  drawRoundedRect(ctx, hX + 12, subY + 14, cardW - 24, 28, 99);
+  ctx.fill();
+  ctx.fillStyle = '#22A06B';
+  drawRoundedRect(ctx, hX + 42, subY + 23, 128, 10, 5);
+  ctx.fill();
+  ctx.fillStyle = '#FFF8F0';
+  ctx.font = '600 11px system-ui, -apple-system, sans-serif';
+  ctx.fillText('😊 Guest Mood · 82', hX + 20, subY + 32);
+
+  // Dialogue Box
+  ctx.fillStyle = '#00A888';
+  drawRoundedRect(ctx, hX + 12, subY + 54, 108, 20, 6);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '600 10px "DM Mono", ui-monospace, monospace';
+  ctx.fillText('AI RECRUITER', hX + 20, subY + 68);
+
+  ctx.fillStyle = '#FFF8F0';
+  ctx.font = '600 13px system-ui, -apple-system, sans-serif';
+  drawWrappedText(
+    ctx,
+    '"Welcome aboard! How would you handle a late check-in?"',
+    hX + 12,
+    subY + 92,
+    cardW - 24,
+    18,
+  );
+
+  // Controls row (Mic & Whisper Hint)
+  ctx.fillStyle = '#F26B4F';
+  ctx.beginPath();
+  ctx.arc(hX + cardW / 2, subY + cardH - 28, 16, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 12px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('🎙', hX + cardW / 2, subY + cardH - 23);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#BFE0DC';
+  ctx.font = '500 10px "DM Mono", ui-monospace, monospace';
+  ctx.fillText('🤫 BISIKAN', hX + 14, subY + cardH - 24);
+  ctx.textAlign = 'right';
+  ctx.fillText('📜 LOG', hX + cardW - 14, subY + cardH - 24);
+  ctx.textAlign = 'left';
+
+  // Bottom 3 spec pills beneath browser window
+  const metricY = stageY + stageH - 80;
+  const pillW = (stageW - 56) / 3;
+  item.boardSpec!.metrics.forEach((m, i) => {
+    const px = stageX + 20 + i * (pillW + 8);
+    ctx.fillStyle = '#FFFFFF';
+    drawRoundedRect(ctx, px, metricY, pillW, 56, 8);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0, 72, 80, 0.16)';
+    drawRoundedRect(ctx, px, metricY, pillW, 56, 8);
+    ctx.stroke();
+
+    ctx.fillStyle = '#00A888';
+    ctx.font = '500 11px "DM Mono", ui-monospace, monospace';
+    ctx.fillText(`FITUR 0${i + 1}`, px + 12, metricY + 22);
+    ctx.fillStyle = '#06343A';
+    ctx.font = '600 13px "Newsreader", Georgia, serif';
+    ctx.fillText(truncateText(ctx, m, pillW - 22), px + 12, metricY + 42);
+  });
+}
+
 function drawUiuxStage(
   ctx: CanvasRenderingContext2D,
   item: PortfolioWork,
@@ -266,7 +599,14 @@ function drawUiuxStage(
     });
     ctx.fillStyle = 'rgba(58, 53, 80, 0.55)';
     ctx.font = '400 11px "DM Mono", ui-monospace, monospace';
-    ctx.fillText(`figma.com/clarice-dorien/${item.title.toLowerCase().replace(/\s+/g, '-')}`, winX + 68, winY + 22);
+    const cleanUrl = item.driveUrl.includes('drive.google.com')
+      ? `figma.com/clarice-dorien/${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+      : item.driveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    ctx.fillText(
+      truncateText(ctx, cleanUrl, winW - 92),
+      winX + 68,
+      winY + 22,
+    );
 
     // Split Hero Inside Browser
     const heroY = winY + 52;
@@ -511,8 +851,10 @@ function drawExhibitionSheet(
   const stageW = W - 72; // 608
   const stageH = H - 178; // 738
 
-  // Bespoke artboards for Figma UI/UX or Spreadsheet Planners
-  if (item.boardSpec?.variant === 'sheet-calendar') {
+  // Bespoke artboards for CrewReady Live Web, Figma UI/UX or Spreadsheet Planners
+  if (item.boardSpec?.variant === 'crewready-live') {
+    drawCrewReadyStage(ctx, item, stageX, stageY, stageW, stageH);
+  } else if (item.boardSpec?.variant === 'sheet-calendar') {
     drawSocialCalendarStage(ctx, item, stageX, stageY, stageW, stageH);
   } else if (
     item.boardSpec?.variant === 'figma-web' ||
@@ -710,7 +1052,14 @@ export function ensureArtworkLoaded(
   if (!item) {
     return Promise.resolve(getArtworkCanvas(0, room));
   }
-  return loadImage(item.imageUrl).then((img) => {
+  const extraUrls =
+    item.boardSpec?.variant === 'crewready-live'
+      ? CREWREADY_EXTRA_URLS
+      : [];
+  return Promise.all([
+    loadImage(item.imageUrl),
+    ...extraUrls.map((u) => loadImage(u)),
+  ]).then(([img]) => {
     const canvas = canvasCache.get(key) ?? document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;

@@ -479,7 +479,7 @@ export default function App() {
     if (id === 'tools') {
       return `Core toolkit: ${PROFILE.tools.join(' · ')}. Expertise spans ${PROFILE.expertise.join(', ')}.`;
     }
-    return `${PROFILE.education.degree} at ${PROFILE.education.school} (${PROFILE.education.graduation}). Awards: 2nd Place Poster Design (VOCREATION 2026, Makassar) & Finalist APAC Strategic Risk Case Competition 2026 (Verified on Credly). Languages: ${PROFILE.languages.join(', ')}.`;
+    return `${PROFILE.education.degree} at ${PROFILE.education.school} (${PROFILE.education.graduation}). Awards: 3rd Place National Business Plan Competition 2026 (CrewReady, PT. IndoApps Solusindo), 2nd Place Poster Design (VOCREATION 2026, Makassar) & Finalist APAC Strategic Risk Case Competition 2026 (Verified on Credly). Languages: ${PROFILE.languages.join(', ')}.`;
   };
 
   return (

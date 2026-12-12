@@ -245,6 +245,11 @@ export const ORG_EXPERIENCE: ExperienceItem[] = [
 
 export const AWARDS = [
   {
+    title: '3rd Place, National Business Plan Competition 2026 (CrewReady)',
+    detail: 'PT. IndoApps Solusindo · Politeknik Internasional Bali',
+    date: '2026',
+  },
+  {
     title: '2nd Place, Poster Design Competition (Best Visual Design)',
     detail: 'VOCREATION 2026, PELITA National Annual Talent Competition, Makassar',
     date: 'Oct 2026',
@@ -301,7 +306,7 @@ export const SOCIAL_MEDIA_CALENDARS: RelatedLink[] = [
 ];
 
 export interface BoardSpec {
-  variant: 'figma-web' | 'figma-mobile' | 'sheet-calendar';
+  variant: 'figma-web' | 'figma-mobile' | 'sheet-calendar' | 'crewready-live';
   accent: string;
   bgTint: string;
   frameTag: string;
@@ -716,44 +721,82 @@ export const UIUX_WORKS: readonly PortfolioWork[] = [
   {
     index: 0,
     room: 'uiux',
-    title: 'Lilit Artwear Mobile UI',
-    shortLabel: 'FIGMA · MOBILE E-COMMERCE & LINK HUB',
-    role: 'UI/UX & Social Experience Designer',
-    client: 'Lilit Artwear · SISI Bali Agency',
+    title: 'CrewReady · AI Hospitality Web',
+    shortLabel: 'JUARA 3 NASIONAL · CREWREADY-INKY.VERCEL.APP',
+    role: 'Web & UI/UX Builder · 3rd Place Winner',
+    client: 'PT. IndoApps Solusindo · PIB College',
     year: '2026',
-    discipline: 'Mobile UI / UX',
-    imageUrl: '/assets/drive/social/01_lilit_artwear_grid.jpg',
-    driveUrl: 'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
+    discipline: 'Live Web & AI Roleplay',
+    imageUrl: '/assets/web/crewready_hero.jpg',
+    driveUrl: 'https://crewready-inky.vercel.app/',
+    actionLabel: 'OPEN LIVE WEBSITE',
     boardSpec: {
-      variant: 'figma-mobile',
-      accent: '#4F46E5',
-      bgTint: '#F2EFFB',
-      frameTag: 'FIGMA · 390×844 MOBILE FLOW',
-      metrics: ['3-Tap Checkout', 'Linktree Funnel', 'Catalog & Pricelist UI'],
-      columns: ['Catalog Highlights', 'Link Hub Flow', 'DM Conversion'],
+      variant: 'crewready-live',
+      accent: '#004850',
+      bgTint: '#E9F4F4',
+      frameTag: 'LIVE WEB · JUARA 3 NASIONAL (INDOAPPS 2026)',
+      metrics: ['AI Voice Roleplay', 'Bali → Cruise Map', 'Job Readiness Passport'],
+      columns: ['Voice Guest Simulator', 'Mood Meter & Hints', 'Passport & AI Insight'],
     },
     relatedLinks: [
       {
-        label: 'Lilit Artwear Brand Brief & Strategy',
-        url: 'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
-        kind: 'Document',
+        label: 'Visit Live App (crewready-inky.vercel.app)',
+        url: 'https://crewready-inky.vercel.app/',
+        kind: 'Live Web',
       },
       {
-        label: 'SISI Bali Agency Content Folder',
-        url: 'https://drive.google.com/drive/folders/1xN01z43VgUfEcQUapTGcOXRCkgcHLquy',
-        kind: 'Drive Folder',
+        label: 'Try Interactive Demo Mode',
+        url: 'https://crewready-inky.vercel.app/?demo=1',
+        kind: 'Demo',
+      },
+      {
+        label: 'Bukti Juara 3 — Top 3 IndoApps 2026',
+        url: '/assets/aistudio/ss_bukti_menang_e7865ed1.png',
+        kind: 'Proof Image',
       },
     ],
     description:
-      'Mobile-first shopping and Linktree discovery flow designed for Lilit Artwear under SISI Bali Agency—connecting Instagram Highlights (Catalog & Pricelist) to streamlined inquiry & product detail views.',
+      'Live deployed AI-integrated hospitality career readiness web platform ("Practice before you serve"), awarded 3rd Place (Juara 3) in the National Business Plan Competition 2026 hosted by PT. IndoApps Solusindo.',
     context:
-      'Applies Figma responsive auto-layout and mobile UX hierarchy to turn IG profile visits (3.1K views in 30 days) into frictionless catalog browsing.',
-    deliverables: ['Mobile Wireframes', 'Figma Components', 'Linktree IA Flow'],
-    tools: ['Figma', 'Auto Layout', 'Mobile Prototyping'],
-    scopes: ['Fashion E-Commerce', 'User Journey', 'Conversion UI'],
+      'Enables hospitality students across Bali to practice spoken English & guest-handling roleplay with AI hotel guests and cruise ship recruiters—complete with interactive Bali career map, visual-novel dialogue HUD, live mood meter, whisper coaching hints, and Job Readiness Passport.',
+    deliverables: ['Live Web App', 'Visual Novel HUD UI', 'AI Roleplay UX'],
+    tools: ['Website Design & Building', 'UI/UX Design', 'AI Voice Flow'],
+    scopes: ['Juara 3 Nasional 2026', 'PT. IndoApps Solusindo', 'PIB College'],
   },
   {
     index: 1,
+    room: 'uiux',
+    title: 'CrewReady · Juara 3 Top 3',
+    shortLabel: 'PT. INDOAPPS SOLUSINDO · NATIONAL BPC 2026',
+    role: 'Competition Winner (Rank #3)',
+    client: 'National Business Plan Competition 2026',
+    year: '2026',
+    discipline: 'Competition Result',
+    imageUrl: '/assets/aistudio/ss_bukti_menang_e7865ed1.png',
+    driveUrl: 'https://crewready-inky.vercel.app/',
+    actionLabel: 'OPEN CREWREADY WEB',
+    relatedLinks: [
+      {
+        label: 'Open CrewReady Website',
+        url: 'https://crewready-inky.vercel.app/',
+        kind: 'Live Web',
+      },
+      {
+        label: 'Open CrewReady Demo Mode',
+        url: 'https://crewready-inky.vercel.app/?demo=1',
+        kind: 'Demo',
+      },
+    ],
+    description:
+      'Official Top 3 winner announcement from @indoapps_id (PT. IndoApps Solusindo) awarding CrewReady — Politeknik Internasional Bali 3rd Place in the National Business Plan Competition 2026.',
+    context:
+      'Presented as an integrated AI hospitality readiness platform combining interactive web product execution with national-level business plan pitching.',
+    deliverables: ['Top 3 Podium Proof', 'Live Web Prototype', 'Pitch Deck'],
+    tools: ['Product Strategy', 'Web UI/UX', 'Pitch Design'],
+    scopes: ['Juara 3 Nasional', 'IndoApps Solusindo', 'PIB College Bali'],
+  },
+  {
+    index: 2,
     room: 'uiux',
     title: '3D Spatial Web Portfolio',
     shortLabel: 'WEB DESIGN & BUILDING · THREE.JS + REACT',
@@ -780,7 +823,7 @@ export const UIUX_WORKS: readonly PortfolioWork[] = [
     scopes: ['Spatial UX', 'Design System', 'Interactive Web'],
   },
   {
-    index: 2,
+    index: 3,
     room: 'uiux',
     title: 'Bizception Event Web Hub',
     shortLabel: 'FIGMA · REGISTRATION & LIVE STREAM UI',
@@ -820,67 +863,43 @@ export const UIUX_WORKS: readonly PortfolioWork[] = [
     scopes: ['National Competition', 'Event Tech UX', 'PIB College'],
   },
   {
-    index: 3,
-    room: 'uiux',
-    title: 'Lunière Skincare Storefront',
-    shortLabel: 'FIGMA · LUXURY E-COMMERCE WEB UI',
-    role: 'UI/UX Product Designer',
-    client: 'Lunière Skincare (Web Concept)',
-    year: '2026',
-    discipline: 'E-Commerce UI',
-    imageUrl: '/assets/drive/works/04_luniere_serum.jpg',
-    driveUrl:
-      'https://drive.google.com/file/d/15WnOEGuA8b523rC5vTF11THKgnYW4Pk8/view',
-    boardSpec: {
-      variant: 'figma-web',
-      accent: '#7C3AED',
-      bgTint: '#F4EEFC',
-      frameTag: 'FIGMA · PRODUCT HERO & CART UI',
-      metrics: ['Hero Fold Study', 'Variant Selector UX', 'Skincare Routine Flow'],
-      columns: ['Above-the-Fold Hero', 'Ingredient Accordions', 'Quick Bag Drawer'],
-    },
-    description:
-      'High-conversion skincare product detail & landing page concept pairing Lunière’s regenerative serum hero visual with clean variant selection, ingredient accordions, and slide-over bag interaction.',
-    context:
-      'Balances luxury whitespace, editorial typography, and clear CTA contrast designed in Figma for beauty D2C web experiences.',
-    deliverables: ['Desktop Product UI', 'Design Tokens', 'Interactive Prototype'],
-    tools: ['Figma (UI/UX)', 'Adobe Photoshop', 'UX Writing'],
-    scopes: ['D2C E-Commerce', 'Design System', 'Responsive Grid'],
-  },
-  {
     index: 4,
     room: 'uiux',
-    title: '@karirdosencom Content UI',
-    shortLabel: 'EDITORIAL GRID & WEB SEO STRUCTURE',
-    role: 'UI Layout & SEO Content Designer',
-    client: '@karirdosencom',
+    title: 'Lilit Artwear Mobile UI',
+    shortLabel: 'FIGMA · MOBILE E-COMMERCE & LINK HUB',
+    role: 'UI/UX & Social Experience Designer',
+    client: 'Lilit Artwear · SISI Bali Agency',
     year: '2026',
-    discipline: 'Design System & SEO',
-    imageUrl: '/assets/drive/works/06_kitchen_entrepreneur.jpg',
-    driveUrl:
-      'https://docs.google.com/spreadsheets/d/1k4y5NhHbrJLXmuGWmuk5H2uWgRJdnqgrEQUIcqoYuB4/edit?usp=sharing',
+    discipline: 'Mobile UI / UX',
+    imageUrl: '/assets/drive/social/01_lilit_artwear_grid.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
     boardSpec: {
       variant: 'figma-mobile',
-      accent: '#0F766E',
-      bgTint: '#EBF7F5',
-      frameTag: 'SYSTEM · CAROUSEL & WEB UX',
-      metrics: ['Modular Card Grid', 'Readable Academic UI', 'SEO Keyword Hooks'],
-      columns: ['Slide 01 Hook Layout', 'Micro-Typography Grid', 'Web Link Funnel'],
+      accent: '#4F46E5',
+      bgTint: '#F2EFFB',
+      frameTag: 'FIGMA · 390×844 MOBILE FLOW',
+      metrics: ['3-Tap Checkout', 'Linktree Funnel', 'Catalog & Pricelist UI'],
+      columns: ['Catalog Highlights', 'Link Hub Flow', 'DM Conversion'],
     },
     relatedLinks: [
       {
-        label: 'CP 2026 — @KARIRDOSENCOM Sheet',
-        url: 'https://docs.google.com/spreadsheets/d/1k4y5NhHbrJLXmuGWmuk5H2uWgRJdnqgrEQUIcqoYuB4/edit?usp=sharing',
-        kind: 'Google Sheets',
+        label: 'Lilit Artwear Brand Brief & Strategy',
+        url: 'https://drive.google.com/file/d/1VoCjR_4etbTP9L6FKlOfGR7z_QU57r0c/view',
+        kind: 'Document',
+      },
+      {
+        label: 'SISI Bali Agency Content Folder',
+        url: 'https://drive.google.com/drive/folders/1xN01z43VgUfEcQUapTGcOXRCkgcHLquy',
+        kind: 'Drive Folder',
       },
     ],
     description:
-      'Reusable modular typography and UI template system for @karirdosencom—structuring dense Indonesian academic & lecturer career guidance into scannable swipe cards and SEO web funnels.',
+      'Mobile-first shopping and Linktree discovery flow designed for Lilit Artwear under SISI Bali Agency—connecting Instagram Highlights (Catalog & Pricelist) to streamlined inquiry & product detail views.',
     context:
-      'Unifies typographic contrast, reading progress indicators, and clear CTAs across daily carousel posts and web landing touchpoints.',
-    deliverables: ['UI Card System', 'Information Hierarchy', 'SEO Content Mapping'],
-    tools: ['Figma', 'SEO Copywriting', 'Design Systems'],
-    scopes: ['EdTech UI/UX', 'Readability', '@karirdosencom'],
+      'Applies Figma responsive auto-layout and mobile UX hierarchy to turn IG profile visits (3.1K views in 30 days) into frictionless catalog browsing.',
+    deliverables: ['Mobile Wireframes', 'Figma Components', 'Linktree IA Flow'],
+    tools: ['Figma', 'Auto Layout', 'Mobile Prototyping'],
+    scopes: ['Fashion E-Commerce', 'User Journey', 'Conversion UI'],
   },
 ];
 
